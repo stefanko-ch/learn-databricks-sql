@@ -1,0 +1,26 @@
+== [01_one_line.sql] FAIL
+L:   1 | P:   1 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P:   1 | LT05 | Line is too long (213 > 100). [layout.long_lines]
+L:   1 | P:   1 | LT09 | Select targets should be on a new line unless there is
+                       | only one select target. [layout.select_targets]
+L:   1 | P:  59 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P:  74 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P:  90 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P: 127 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P: 127 | LT14 | The 'where' keyword should always start a new line.
+                       | [layout.keyword_newline]
+L:   1 | P: 144 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P: 147 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P: 151 | CP04 | Boolean/null literals must be upper case.
+                       | [capitalisation.literals]
+L:   1 | P: 156 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P: 176 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P: 176 | LT14 | The 'group' keyword should always start a new line.
+                       | [layout.keyword_newline]
+L:   1 | P: 182 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P: 192 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P: 192 | LT14 | The 'order' keyword should always start a new line.
+                       | [layout.keyword_newline]
+L:   1 | P: 198 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+L:   1 | P: 209 | CP01 | Keywords must be upper case. [capitalisation.keywords]
+All Finished!

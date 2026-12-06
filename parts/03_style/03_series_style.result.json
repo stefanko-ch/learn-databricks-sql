@@ -1,0 +1,50 @@
+{
+ "file": "03_series_style.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "SELECT\n  s.name,\n  count(*) AS rentals,\n  sum(r.price_chf) AS revenue\nFROM rentals AS r\nJOIN stations AS s\n  ON r.start_station_id = s.station_id\nWHERE r.ended_at IS NOT NULL\n  AND r.price_chf > 0\nGROUP BY s.name\nORDER BY revenue DESC",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "Allmend",
+     6,
+     "57.50"
+    ],
+    [
+     "Schwanenplatz",
+     5,
+     "45.50"
+    ],
+    [
+     "Bahnhof",
+     9,
+     "29.00"
+    ],
+    [
+     "Verkehrshaus",
+     5,
+     "24.00"
+    ],
+    [
+     "Kantonsspital",
+     3,
+     "21.50"
+    ]
+   ]
+  }
+ ]
+}

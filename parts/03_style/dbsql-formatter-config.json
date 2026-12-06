@@ -1,0 +1,10 @@
+{
+  "printWidth": 100,
+  "indentationStyle": "spaces",
+  "indentationWidth": 2,
+  "keywordCasing": "uppercase",
+  "functionNameCasing": "lowercase",
+  "commaPosition": "end",
+  "shouldExpandExpressions": true,
+  "shouldBreakOnJoinSections": true
+}

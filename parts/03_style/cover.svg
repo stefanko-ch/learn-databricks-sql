@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 819" width="1560" height="819">
+<rect width="1560" height="819" fill="#f7f8fa"/>
+<rect x="96" y="112" width="485" height="358" rx="10" fill="#ffffff" stroke="#d9dee3" stroke-width="1.5"/>
+<text x="122" y="153" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve"><tspan fill="#2f6fab" font-weight="700">SELECT</tspan></text>
+<text x="122" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve">  s.name,</text>
+<text x="122" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve">  count(*) <tspan fill="#2f6fab" font-weight="700">AS</tspan> rentals,</text>
+<text x="122" y="239" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve">  sum(r.price_chf) <tspan fill="#2f6fab" font-weight="700">AS</tspan> revenue</text>
+<text x="122" y="267" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve"><tspan fill="#2f6fab" font-weight="700">FROM</tspan> rentals <tspan fill="#2f6fab" font-weight="700">AS</tspan> r</text>
+<text x="122" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve"><tspan fill="#2f6fab" font-weight="700">JOIN</tspan> stations <tspan fill="#2f6fab" font-weight="700">AS</tspan> s</text>
+<text x="122" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve">  <tspan fill="#2f6fab" font-weight="700">ON</tspan> r.start_station_id = s.station_id</text>
+<text x="122" y="353" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve"><tspan fill="#2f6fab" font-weight="700">WHERE</tspan> r.ended_at <tspan fill="#2f6fab" font-weight="700">IS</tspan> <tspan fill="#2f6fab" font-weight="700">NOT</tspan> <tspan fill="#2f6fab" font-weight="700">NULL</tspan></text>
+<text x="122" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve">  <tspan fill="#2f6fab" font-weight="700">AND</tspan> r.price_chf &gt; 0</text>
+<text x="122" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve"><tspan fill="#2f6fab" font-weight="700">GROUP</tspan> <tspan fill="#2f6fab" font-weight="700">BY</tspan> s.name</text>
+<text x="122" y="438" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#1b1f23" xml:space="preserve"><tspan fill="#2f6fab" font-weight="700">ORDER</tspan> <tspan fill="#2f6fab" font-weight="700">BY</tspan> revenue <tspan fill="#2f6fab" font-weight="700">DESC</tspan>;</text>
+<g transform="translate(770 112) scale(1.300)">
+<rect x="0" y="0" width="434" height="273" fill="#ffffff" stroke="#d9dee3" stroke-width="1.5"/>
+<rect x="0" y="0" width="434" height="53" fill="#eef1f4"/>
+<text x="13" y="35" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#1b1f23">name</text>
+<text x="13" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">Allmend</text>
+<text x="13" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">Schwanenplatz</text>
+<text x="13" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">Bahnhof</text>
+<text x="13" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">Verkehrshaus</text>
+<text x="13" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">Kantonsspital</text>
+<text x="211" y="35" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#1b1f23">rentals</text>
+<text x="211" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">6</text>
+<text x="211" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">5</text>
+<text x="211" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">9</text>
+<text x="211" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">5</text>
+<text x="211" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">3</text>
+<text x="329" y="35" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#1b1f23">revenue</text>
+<text x="329" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">57.50</text>
+<text x="329" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">45.50</text>
+<text x="329" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">29.00</text>
+<text x="329" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">24.00</text>
+<text x="329" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1b1f23">21.50</text>
+<line x1="0" x2="434" y1="53" y2="53" stroke="#d9dee3"/>
+<line x1="0" x2="434" y1="97" y2="97" stroke="#d9dee3"/>
+<line x1="0" x2="434" y1="141" y2="141" stroke="#d9dee3"/>
+<line x1="0" x2="434" y1="185" y2="185" stroke="#d9dee3"/>
+<line x1="0" x2="434" y1="229" y2="229" stroke="#d9dee3"/>
+<line x1="0" x2="434" y1="273" y2="273" stroke="#d9dee3"/>
+</g>
+</svg>

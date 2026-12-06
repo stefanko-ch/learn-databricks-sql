@@ -1,0 +1,151 @@
+{
+ "file": "04_not_parsed.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "TABLE stations",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "latitude",
+     "type": "double"
+    },
+    {
+     "name": "longitude",
+     "type": "double"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     6003,
+     47.0502,
+     8.3102,
+     24,
+     "2022-05-01"
+    ],
+    [
+     2,
+     "Schwanenplatz",
+     6004,
+     47.0533,
+     8.3089,
+     16,
+     "2022-05-01"
+    ],
+    [
+     3,
+     "Verkehrshaus",
+     6006,
+     47.0539,
+     8.3373,
+     20,
+     "2023-04-01"
+    ],
+    [
+     4,
+     "Allmend",
+     6005,
+     47.0351,
+     8.3032,
+     12,
+     "2023-04-01"
+    ],
+    [
+     5,
+     "Kantonsspital",
+     6004,
+     47.0578,
+     8.298,
+     10,
+     "2024-06-15"
+    ],
+    [
+     6,
+     "Littau",
+     6014,
+     47.0531,
+     8.2571,
+     null,
+     "2026-04-15"
+    ]
+   ]
+  },
+  {
+   "sql": "FROM stations\nSELECT name",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof"
+    ],
+    [
+     "Schwanenplatz"
+    ],
+    [
+     "Verkehrshaus"
+    ],
+    [
+     "Allmend"
+    ],
+    [
+     "Kantonsspital"
+    ],
+    [
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "FROM stations\n|> WHERE capacity > 15\n|> SELECT name, capacity",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ],
+    [
+     "Schwanenplatz",
+     16
+    ],
+    [
+     "Verkehrshaus",
+     20
+    ]
+   ]
+  }
+ ]
+}

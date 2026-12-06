@@ -1,0 +1,1 @@
+select s.name, count(*) rentals, sum(r.price_chf) revenue from rentals r join stations s on r.start_station_id = s.station_id where r.ended_at is not null and r.price_chf > 0 group by s.name order by revenue desc;
