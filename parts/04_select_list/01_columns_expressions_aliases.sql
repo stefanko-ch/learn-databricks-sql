@@ -75,6 +75,23 @@ SELECT
 FROM bikes
 WHERE bike_id IN (1, 6, 10);
 
+-- CAST: change the type of an expression; :: is a shortcut
+SELECT
+  purchase_price,
+  CAST(purchase_price AS INT) AS price_int,
+  purchase_price::INT AS also_price_int
+FROM bikes
+WHERE bike_id <= 3;
+
+-- CAST fails when the value doesn't fit the target type
+-- @expect-error
+SELECT CAST(name AS INT) FROM stations WHERE station_id = 1;
+
+-- try_cast returns NULL instead of failing
+SELECT name, try_cast(name AS INT) AS as_int
+FROM stations
+WHERE station_id = 1;
+
 -- the same column twice, and the same alias twice: both allowed in the result
 SELECT
   name,

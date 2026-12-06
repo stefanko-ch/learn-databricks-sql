@@ -34,6 +34,14 @@ SELECT
   count(DISTINCT payment_method) AS distinct_values
 FROM rentals;
 
+-- DISTINCT works the same in sum, avg and other aggregates
+SELECT
+  sum(price_chf) AS total,
+  sum(DISTINCT price_chf) AS unique_sum,
+  avg(price_chf) AS avg_all,
+  avg(DISTINCT price_chf) AS avg_unique
+FROM rentals;
+
 -- DISTINCT belongs directly after SELECT, not to a single column
 -- @expect-error
 SELECT

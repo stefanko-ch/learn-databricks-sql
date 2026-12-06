@@ -199,7 +199,7 @@
      "Emmen"
     ],
     [
-     "Küssnacht"
+     "K\u00fcssnacht"
     ]
    ]
   },
@@ -222,7 +222,7 @@
      "emmen"
     ],
     [
-     "küssnacht"
+     "k\u00fcssnacht"
     ]
    ]
   },
@@ -282,6 +282,35 @@
      30,
      28,
      3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  sum(price_chf) AS total,\n  sum(DISTINCT price_chf) AS unique_sum,\n  avg(price_chf) AS avg_all,\n  avg(DISTINCT price_chf) AS avg_unique\nFROM rentals",
+   "columns": [
+    {
+     "name": "total",
+     "type": "decimal"
+    },
+    {
+     "name": "unique_sum",
+     "type": "decimal"
+    },
+    {
+     "name": "avg_all",
+     "type": "decimal"
+    },
+    {
+     "name": "avg_unique",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "177.50",
+     "88.50",
+     "6.120690",
+     "8.045455"
     ]
    ]
   },

@@ -333,6 +333,66 @@
    ]
   },
   {
+   "sql": "SELECT\n  purchase_price,\n  CAST(purchase_price AS INT) AS price_int,\n  purchase_price::INT AS also_price_int\nFROM bikes\nWHERE bike_id <= 3",
+   "columns": [
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    },
+    {
+     "name": "price_int",
+     "type": "int"
+    },
+    {
+     "name": "also_price_int",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "890.00",
+     "890",
+     "890"
+    ],
+    [
+     "890.00",
+     "890",
+     "890"
+    ],
+    [
+     "940.00",
+     "940",
+     "940"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT CAST(name AS INT) FROM stations WHERE station_id = 1",
+   "error": {
+    "class": "CAST_INVALID_INPUT",
+    "message": "[CAST_INVALID_INPUT] The value 'Bahnhof' of the type \"STRING\" cannot be cast to \"INT\" because it is malformed. Correct the value as per the syntax, or change its target type. Use `try_cast` to tolerate malformed input and return NULL instead. SQLSTATE: 22018"
+   }
+  },
+  {
+   "sql": "SELECT name, try_cast(name AS INT) AS as_int\nFROM stations\nWHERE station_id = 1",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "as_int",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     null
+    ]
+   ]
+  },
+  {
    "sql": "SELECT\n  name,\n  name,\n  postal_code AS x,\n  capacity AS x\nFROM stations\nWHERE station_id = 1",
    "columns": [
     {
