@@ -1,0 +1,8 @@
+== [04_not_parsed.sql] FAIL
+L:   1 | P:   1 |  PRS | Line 1, Position 1: Found unparsable section: 'TABLE
+                       | stations;\n\nFROM stations\nSELECT name;\n\nFROM
+                       | stations\n|> WHERE capacity > 1...'. Expected:
+                       | <Sequence: [<AnyNumberOf: [<Ref: 'DelimiterGrammar'>...,
+                       | <Delimited: [<Ref: 'Sta...
+WARNING: Parsing errors found and dialect is set to 'databricks'. Have you configured your dialect correctly?
+All Finished!

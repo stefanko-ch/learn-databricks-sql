@@ -1,0 +1,4 @@
+== [03_series_style.sql] FAIL
+L:   8 | P:   6 | LT02 | Expected line break and indent of 2 spaces before 'r'.
+                       | [layout.indent]
+All Finished!
