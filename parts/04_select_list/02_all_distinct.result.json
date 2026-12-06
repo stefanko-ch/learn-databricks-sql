@@ -1,0 +1,296 @@
+{
+ "file": "02_all_distinct.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "SELECT bike_type FROM bikes",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "city"
+    ],
+    [
+     "city"
+    ],
+    [
+     "city"
+    ],
+    [
+     "city"
+    ],
+    [
+     "city"
+    ],
+    [
+     "e-bike"
+    ],
+    [
+     "e-bike"
+    ],
+    [
+     "e-bike"
+    ],
+    [
+     "e-bike"
+    ],
+    [
+     "cargo"
+    ],
+    [
+     "cargo"
+    ],
+    [
+     "e-bike"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT ALL bike_type FROM bikes",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "city"
+    ],
+    [
+     "city"
+    ],
+    [
+     "city"
+    ],
+    [
+     "city"
+    ],
+    [
+     "city"
+    ],
+    [
+     "e-bike"
+    ],
+    [
+     "e-bike"
+    ],
+    [
+     "e-bike"
+    ],
+    [
+     "e-bike"
+    ],
+    [
+     "cargo"
+    ],
+    [
+     "cargo"
+    ],
+    [
+     "e-bike"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT DISTINCT bike_type FROM bikes",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "city"
+    ],
+    [
+     "e-bike"
+    ],
+    [
+     "cargo"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT DISTINCT\n  bike_type,\n  model\nFROM bikes",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "city",
+     "Tour 3"
+    ],
+    [
+     "city",
+     "Urban S"
+    ],
+    [
+     "e-bike",
+     "Volt E1"
+    ],
+    [
+     "e-bike",
+     "Volt E2"
+    ],
+    [
+     "cargo",
+     "Cargo L"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT DISTINCT plan FROM customers",
+   "columns": [
+    {
+     "name": "plan",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "plus"
+    ],
+    [
+     "basic"
+    ],
+    [
+     "business"
+    ],
+    [
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT DISTINCT city FROM customers",
+   "columns": [
+    {
+     "name": "city",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Luzern"
+    ],
+    [
+     "Kriens"
+    ],
+    [
+     "luzern"
+    ],
+    [
+     "LUZERN"
+    ],
+    [
+     "Emmen"
+    ],
+    [
+     "Küssnacht"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT DISTINCT lower(city) AS city FROM customers",
+   "columns": [
+    {
+     "name": "city",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "luzern"
+    ],
+    [
+     "kriens"
+    ],
+    [
+     "emmen"
+    ],
+    [
+     "küssnacht"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT DISTINCT *\nFROM price_changes\nWHERE bike_type = 'city'",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "city",
+     "2026-01-01",
+     "1.00",
+     "1.50"
+    ],
+    [
+     "city",
+     "2026-03-28",
+     "1.00",
+     "2.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  count(*) AS all_rows,\n  count(payment_method) AS not_null,\n  count(DISTINCT payment_method) AS distinct_values\nFROM rentals",
+   "columns": [
+    {
+     "name": "all_rows",
+     "type": "bigint"
+    },
+    {
+     "name": "not_null",
+     "type": "bigint"
+    },
+    {
+     "name": "distinct_values",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     30,
+     28,
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  DISTINCT model\nFROM bikes",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITH_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `DISTINCT` cannot be resolved. Did you mean one of the following? [`model`, `status`, `bike_id`, `bike_type`, `purchased_on`]. SQLSTATE: 42703; line 3 pos 2"
+   }
+  }
+ ]
+}

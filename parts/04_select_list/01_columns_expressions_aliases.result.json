@@ -1,0 +1,496 @@
+{
+ "file": "01_columns_expressions_aliases.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "SELECT name FROM stations",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof"
+    ],
+    [
+     "Schwanenplatz"
+    ],
+    [
+     "Verkehrshaus"
+    ],
+    [
+     "Allmend"
+    ],
+    [
+     "Kantonsspital"
+    ],
+    [
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  name,\n  postal_code,\n  capacity\nFROM stations",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     6003,
+     24
+    ],
+    [
+     "Schwanenplatz",
+     6004,
+     16
+    ],
+    [
+     "Verkehrshaus",
+     6006,
+     20
+    ],
+    [
+     "Allmend",
+     6005,
+     12
+    ],
+    [
+     "Kantonsspital",
+     6004,
+     10
+    ],
+    [
+     "Littau",
+     6014,
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  model,\n  purchase_price,\n  purchase_price * 0.9\nFROM bikes\nWHERE bike_id <= 3",
+   "columns": [
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    },
+    {
+     "name": "(purchase_price * 0.9)",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "Tour 3",
+     "890.00",
+     "801.000"
+    ],
+    [
+     "Tour 3",
+     "890.00",
+     "801.000"
+    ],
+    [
+     "Tour 3",
+     "940.00",
+     "846.000"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  model,\n  purchase_price,\n  purchase_price * 0.9 AS price_with_discount\nFROM bikes\nWHERE bike_id <= 3",
+   "columns": [
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    },
+    {
+     "name": "price_with_discount",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "Tour 3",
+     "890.00",
+     "801.000"
+    ],
+    [
+     "Tour 3",
+     "890.00",
+     "801.000"
+    ],
+    [
+     "Tour 3",
+     "940.00",
+     "846.000"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  model,\n  purchase_price * 0.9 price_with_discount\nFROM bikes\nWHERE bike_id <= 3",
+   "columns": [
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "price_with_discount",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "Tour 3",
+     "801.000"
+    ],
+    [
+     "Tour 3",
+     "801.000"
+    ],
+    [
+     "Tour 3",
+     "846.000"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  model,\n  purchase_price AS `price in CHF`\nFROM bikes\nWHERE bike_id <= 3",
+   "columns": [
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "price in CHF",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "Tour 3",
+     "890.00"
+    ],
+    [
+     "Tour 3",
+     "890.00"
+    ],
+    [
+     "Tour 3",
+     "940.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  name AS station,\n  postal_code AS plz\nFROM stations\nWHERE station_id <= 2",
+   "columns": [
+    {
+     "name": "station",
+     "type": "string"
+    },
+    {
+     "name": "plz",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     6003
+    ],
+    [
+     "Schwanenplatz",
+     6004
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  upper(name),\n  capacity + 1,\n  capacity > 15,\n  'fixed text',\n  42,\n  NULL\nFROM stations\nWHERE station_id = 1",
+   "columns": [
+    {
+     "name": "upper(name)",
+     "type": "string"
+    },
+    {
+     "name": "(capacity + 1)",
+     "type": "int"
+    },
+    {
+     "name": "(capacity > 15)",
+     "type": "boolean"
+    },
+    {
+     "name": "fixed text",
+     "type": "string"
+    },
+    {
+     "name": "42",
+     "type": "int"
+    },
+    {
+     "name": "NULL",
+     "type": "null"
+    }
+   ],
+   "rows": [
+    [
+     "BAHNHOF",
+     25,
+     true,
+     "fixed text",
+     42,
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  name,\n  'Luzern' AS city,\n  2026 AS season\nFROM stations\nWHERE station_id <= 3",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "city",
+     "type": "string"
+    },
+    {
+     "name": "season",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     "Luzern",
+     2026
+    ],
+    [
+     "Schwanenplatz",
+     "Luzern",
+     2026
+    ],
+    [
+     "Verkehrshaus",
+     "Luzern",
+     2026
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  model || ' (' || bike_type || ')' AS label,\n  year(purchased_on) AS purchase_year,\n  CASE\n    WHEN purchase_price >= 3000 THEN 'expensive'\n    ELSE 'cheap'\n  END AS price_class\nFROM bikes\nWHERE bike_id IN (1, 6, 10)",
+   "columns": [
+    {
+     "name": "label",
+     "type": "string"
+    },
+    {
+     "name": "purchase_year",
+     "type": "int"
+    },
+    {
+     "name": "price_class",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Tour 3 (city)",
+     2023,
+     "cheap"
+    ],
+    [
+     "Volt E1 (e-bike)",
+     2024,
+     "expensive"
+    ],
+    [
+     "Cargo L (cargo)",
+     2024,
+     "expensive"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  name,\n  name,\n  postal_code AS x,\n  capacity AS x\nFROM stations\nWHERE station_id = 1",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "x",
+     "type": "int"
+    },
+    {
+     "name": "x",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     "Bahnhof",
+     6003,
+     24
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  purchase_price,\n  purchase_price * 0.9 AS discounted,\n  discounted * 1.081 AS discounted_with_vat\nFROM bikes\nWHERE bike_id = 1",
+   "columns": [
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    },
+    {
+     "name": "discounted",
+     "type": "decimal"
+    },
+    {
+     "name": "discounted_with_vat",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "890.00",
+     "801.000",
+     "865.881000"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT purchase_price * 0.9 AS discounted\nFROM bikes\nWHERE discounted > 3000",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITH_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `discounted` cannot be resolved. Did you mean one of the following? [`bike_type`, `model`, `status`, `bike_id`, `purchased_on`]. SQLSTATE: 42703; line 3 pos 6"
+   }
+  },
+  {
+   "sql": "SELECT nmae FROM stations",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITH_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `nmae` cannot be resolved. Did you mean one of the following? [`name`, `latitude`, `capacity`, `longitude`, `opened_on`]. SQLSTATE: 42703; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT\n  stations.name,\n  stations.postal_code\nFROM stations\nWHERE stations.station_id = 1",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     6003
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  s.name,\n  s.postal_code\nFROM stations AS s\nWHERE s.station_id = 1",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     6003
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT stations.name FROM stations AS s",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITH_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `stations`.`name` cannot be resolved. Did you mean one of the following? [`s`.`name`, `s`.`longitude`, `s`.`station_id`, `s`.`capacity`, `s`.`latitude`]. SQLSTATE: 42703; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT name\nFROM stations AS a, stations AS b",
+   "error": {
+    "class": "AMBIGUOUS_REFERENCE",
+    "message": "[AMBIGUOUS_REFERENCE] Reference `name` is ambiguous, could be: [`a`.`name`, `b`.`name`]. SQLSTATE: 42704; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT\n  1 + 1 AS two,\n  current_date() IS NOT NULL AS has_date,\n  upper('velo') AS shout",
+   "columns": [
+    {
+     "name": "two",
+     "type": "int"
+    },
+    {
+     "name": "has_date",
+     "type": "boolean"
+    },
+    {
+     "name": "shout",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     2,
+     true,
+     "VELO"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name postal_code\nFROM stations\nWHERE station_id <= 2",
+   "columns": [
+    {
+     "name": "postal_code",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof"
+    ],
+    [
+     "Schwanenplatz"
+    ]
+   ]
+  }
+ ]
+}
