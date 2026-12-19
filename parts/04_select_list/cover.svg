@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 819" width="1560" height="819">
+<rect width="1560" height="819" fill="#f7f8fa"/>
+<rect x="96" y="112" width="245" height="216" rx="10" fill="#ffffff" stroke="#d9dee3" stroke-width="1.5"/>
+<text x="122" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" fill="#1b1f23" xml:space="preserve"><tspan fill="#2f6fab" font-weight="700">SELECT</tspan></text>
+<text x="122" y="191" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" fill="#1b1f23" xml:space="preserve">  name,</text>
+<text x="122" y="225" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" fill="#1b1f23" xml:space="preserve">  postal_code,</text>
+<text x="122" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" fill="#1b1f23" xml:space="preserve">  capacity</text>
+<text x="122" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" fill="#1b1f23" xml:space="preserve"><tspan fill="#2f6fab" font-weight="700">FROM</tspan> stations;</text>
+<g transform="translate(401 112) scale(1.259)">
+<rect x="0" y="0" width="844" height="230" fill="#ffffff" stroke="#d9dee3" stroke-width="1.5"/>
+<rect x="0" y="0" width="844" height="38" fill="#eef1f4"/>
+<text x="13" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#1b1f23">station_id</text>
+<text x="13" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">1</text>
+<text x="13" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">2</text>
+<text x="13" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">3</text>
+<text x="13" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">4</text>
+<text x="13" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">5</text>
+<text x="13" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">6</text>
+<rect x="122" y="0" width="151" height="230" fill="#e3f0fb"/>
+<text x="135" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#2f6fab">name</text>
+<text x="135" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">Bahnhof</text>
+<text x="135" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">Schwanenplatz</text>
+<text x="135" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">Verkehrshaus</text>
+<text x="135" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">Allmend</text>
+<text x="135" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">Kantonsspital</text>
+<text x="135" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">Littau</text>
+<rect x="273" y="0" width="132" height="230" fill="#e3f0fb"/>
+<text x="286" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#2f6fab">postal_code</text>
+<text x="286" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">6003</text>
+<text x="286" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">6004</text>
+<text x="286" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">6006</text>
+<text x="286" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">6005</text>
+<text x="286" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">6004</text>
+<text x="286" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">6014</text>
+<text x="417" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#1b1f23">latitude</text>
+<text x="417" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">47.0502</text>
+<text x="417" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">47.0533</text>
+<text x="417" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">47.0539</text>
+<text x="417" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">47.0351</text>
+<text x="417" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">47.0578</text>
+<text x="417" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">47.0531</text>
+<text x="520" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#1b1f23">longitude</text>
+<text x="520" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">8.3102</text>
+<text x="520" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">8.3089</text>
+<text x="520" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">8.3373</text>
+<text x="520" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">8.3032</text>
+<text x="520" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">8.298</text>
+<text x="520" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">8.2571</text>
+<rect x="620" y="0" width="103" height="230" fill="#e3f0fb"/>
+<text x="633" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#2f6fab">capacity</text>
+<text x="633" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">24</text>
+<text x="633" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">16</text>
+<text x="633" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">20</text>
+<text x="633" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">12</text>
+<text x="633" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#2f6fab">10</text>
+<text x="633" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#8a939c">NULL</text>
+<text x="735" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#1b1f23">opened_on</text>
+<text x="735" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">2022-05-01</text>
+<text x="735" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">2022-05-01</text>
+<text x="735" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">2023-04-01</text>
+<text x="735" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">2023-04-01</text>
+<text x="735" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">2024-06-15</text>
+<text x="735" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1b1f23">2026-04-15</text>
+<line x1="0" x2="844" y1="38" y2="38" stroke="#d9dee3"/>
+<line x1="0" x2="844" y1="70" y2="70" stroke="#d9dee3"/>
+<line x1="0" x2="844" y1="102" y2="102" stroke="#d9dee3"/>
+<line x1="0" x2="844" y1="134" y2="134" stroke="#d9dee3"/>
+<line x1="0" x2="844" y1="166" y2="166" stroke="#d9dee3"/>
+<line x1="0" x2="844" y1="198" y2="198" stroke="#d9dee3"/>
+<line x1="0" x2="844" y1="230" y2="230" stroke="#d9dee3"/>
+</g>
+</svg>
