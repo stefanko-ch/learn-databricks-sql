@@ -44,7 +44,7 @@ Part 1 of the series shows every table and its odd rows.
 | 1 | [Why, and the data we'll use](https://stefanko-ch.medium.com/learn-databricks-sql-part-1-why-and-the-data-well-use-a0c5480da50c) | [`parts/01_intro/`](parts/01_intro/) |
 | 2 | [Where and how to run it](https://stefanko-ch.medium.com/learn-databricks-sql-part-2-where-and-how-to-run-it-79874cf3933d) | [`parts/02_where_to_run/`](parts/02_where_to_run/) |
 | 3 | [A SQL style, and why this one](https://stefanko-ch.medium.com/learn-databricks-sql-part-3-a-sql-style-and-why-this-one-659cedbd156c) | [`parts/03_style/`](parts/03_style/) |
-| 4 | The SELECT list: columns, expressions, aliases, DISTINCT | [`parts/04_select_list/`](parts/04_select_list/) |
+| 4 | [The SELECT list: columns, expressions, aliases, DISTINCT](https://stefanko-ch.medium.com/learn-databricks-sql-part-4-the-select-list-columns-expressions-aliases-distinct-c73651a3cd20) | [`parts/04_select_list/`](parts/04_select_list/) |
 
 ## Exercises
 
