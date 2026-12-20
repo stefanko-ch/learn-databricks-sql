@@ -1,0 +1,522 @@
+{
+ "file": "01_star.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "SELECT * FROM price_changes",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "city",
+     "2026-01-01",
+     "1.00",
+     "1.50"
+    ],
+    [
+     "e-bike",
+     "2026-01-01",
+     "1.50",
+     "3.00"
+    ],
+    [
+     "cargo",
+     "2026-01-01",
+     "2.00",
+     "4.00"
+    ],
+    [
+     "city",
+     "2026-03-28",
+     "1.00",
+     "2.00"
+    ],
+    [
+     "e-bike",
+     "2026-03-28",
+     "2.00",
+     "3.50"
+    ],
+    [
+     "cargo",
+     "2026-03-28",
+     "2.00",
+     "4.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  *,\n  unlock_fee + price_per_30_min AS first_30_min\nFROM price_changes\nWHERE bike_type = 'city'",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    },
+    {
+     "name": "first_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "city",
+     "2026-01-01",
+     "1.00",
+     "1.50",
+     "2.50"
+    ],
+    [
+     "city",
+     "2026-03-28",
+     "1.00",
+     "2.00",
+     "3.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  upper(bike_type) AS type,\n  *\nFROM price_changes\nWHERE bike_type = 'city'",
+   "columns": [
+    {
+     "name": "type",
+     "type": "string"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "CITY",
+     "city",
+     "2026-01-01",
+     "1.00",
+     "1.50"
+    ],
+    [
+     "CITY",
+     "city",
+     "2026-03-28",
+     "1.00",
+     "2.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  *,\n  *\nFROM price_changes\nWHERE bike_type = 'cargo'",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "2026-01-01",
+     "2.00",
+     "4.00",
+     "cargo",
+     "2026-01-01",
+     "2.00",
+     "4.00"
+    ],
+    [
+     "cargo",
+     "2026-03-28",
+     "2.00",
+     "4.50",
+     "cargo",
+     "2026-03-28",
+     "2.00",
+     "4.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT *\nFROM bikes AS b, stations AS s\nWHERE b.home_station_id = s.station_id\n  AND b.bike_id <= 2",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "purchased_on",
+     "type": "date"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    },
+    {
+     "name": "home_station_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "string"
+    },
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "latitude",
+     "type": "double"
+    },
+    {
+     "name": "longitude",
+     "type": "double"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     "city",
+     "2023-04-12",
+     "890.00",
+     1,
+     "active",
+     1,
+     "Bahnhof",
+     6003,
+     47.0502,
+     8.3102,
+     24,
+     "2022-05-01"
+    ],
+    [
+     2,
+     "Tour 3",
+     "city",
+     "2023-04-12",
+     "890.00",
+     2,
+     "active",
+     2,
+     "Schwanenplatz",
+     6004,
+     47.0533,
+     8.3089,
+     16,
+     "2022-05-01"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT s.*\nFROM bikes AS b, stations AS s\nWHERE b.home_station_id = s.station_id\n  AND b.bike_id <= 2",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "latitude",
+     "type": "double"
+    },
+    {
+     "name": "longitude",
+     "type": "double"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     6003,
+     47.0502,
+     8.3102,
+     24,
+     "2022-05-01"
+    ],
+    [
+     2,
+     "Schwanenplatz",
+     6004,
+     47.0533,
+     8.3089,
+     16,
+     "2022-05-01"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b.bike_id,\n  b.model,\n  s.*\nFROM bikes AS b, stations AS s\nWHERE b.home_station_id = s.station_id\n  AND b.bike_id <= 2",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "latitude",
+     "type": "double"
+    },
+    {
+     "name": "longitude",
+     "type": "double"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     1,
+     "Bahnhof",
+     6003,
+     47.0502,
+     8.3102,
+     24,
+     "2022-05-01"
+    ],
+    [
+     2,
+     "Tour 3",
+     2,
+     "Schwanenplatz",
+     6004,
+     47.0533,
+     8.3089,
+     16,
+     "2022-05-01"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT price_changes.*\nFROM price_changes\nWHERE bike_type = 'cargo'",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "2026-01-01",
+     "2.00",
+     "4.00"
+    ],
+    [
+     "cargo",
+     "2026-03-28",
+     "2.00",
+     "4.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT velo.price_changes.*\nFROM velo.price_changes\nWHERE bike_type = 'cargo'",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "2026-01-01",
+     "2.00",
+     "4.00"
+    ],
+    [
+     "cargo",
+     "2026-03-28",
+     "2.00",
+     "4.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT price_changes.* FROM price_changes AS p",
+   "error": {
+    "class": "CANNOT_RESOLVE_STAR_EXPAND",
+    "message": "[CANNOT_RESOLVE_STAR_EXPAND] Cannot resolve `price_changes`.* given input columns `bike_type`, `price_per_30_min`, `unlock_fee`, `valid_from`. Please check that the specified table or struct exists and is accessible in the input columns. SQLSTATE: 42704; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT bikes.* FROM stations",
+   "error": {
+    "class": "CANNOT_RESOLVE_STAR_EXPAND",
+    "message": "[CANNOT_RESOLVE_STAR_EXPAND] Cannot resolve `bikes`.* given input columns `capacity`, `latitude`, `longitude`, `name`, `opened_on`, `postal_code`, `station_id`. Please check that the specified table or struct exists and is accessible in the input columns. SQLSTATE: 42704; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT\n  station_id,\n  _metadata.file_name IS NOT NULL AS has_file_name\nFROM stations\nWHERE station_id = 1",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "has_file_name",
+     "type": "boolean"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     true
+    ]
+   ]
+  }
+ ]
+}
