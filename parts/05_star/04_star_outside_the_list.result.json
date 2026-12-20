@@ -1,0 +1,277 @@
+{
+ "file": "04_star_outside_the_list.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "SELECT count(*) AS rentals FROM rentals",
+   "columns": [
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     30
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  customer_id,\n  coalesce(* EXCEPT (customer_id, signed_up_on)) AS first_text\nFROM customers\nWHERE customer_id IN (7, 8)",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "first_text",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     7,
+     "Sofia"
+    ],
+    [
+     8,
+     "Stadtkurier GmbH"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT coalesce(*) FROM customers",
+   "error": {
+    "class": "DATATYPE_MISMATCH.DATA_DIFF_TYPES",
+    "message": "[DATATYPE_MISMATCH.DATA_DIFF_TYPES] Cannot resolve \"coalesce(customer_id, first_name, last_name, email, city, signed_up_on, plan)\" due to data type mismatch: Input to `coalesce` should all be the same type, but it's (\"INT\" or \"STRING\" or \"STRING\" or \"STRING\" or \"STRING\" or \"DATE\" or \"STRING\"). SQLSTATE: 42K09; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT struct(*) AS station\nFROM stations\nWHERE station_id = 1",
+   "columns": [
+    {
+     "name": "station",
+     "type": "struct"
+    }
+   ],
+   "rows": [
+    [
+     "{\"station_id\":1,\"name\":\"Bahnhof\",\"postal_code\":6003,\"latitude\":47.0502,\"longitude\":8.3102,\"capacity\":24,\"opened_on\":2022-05-01}"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT to_json(struct(*)) AS station_json\nFROM stations\nWHERE station_id = 1",
+   "columns": [
+    {
+     "name": "station_json",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "{\"station_id\":1,\"name\":\"Bahnhof\",\"postal_code\":6003,\"latitude\":47.0502,\"longitude\":8.3102,\"capacity\":24,\"opened_on\":\"2022-05-01\"}"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT array(* EXCEPT (bike_type, valid_from)) AS prices\nFROM price_changes\nWHERE bike_type = 'city'",
+   "columns": [
+    {
+     "name": "prices",
+     "type": "array"
+    }
+   ],
+   "rows": [
+    [
+     "[1.00,1.50]"
+    ],
+    [
+     "[1.00,2.00]"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  valid_from,\n  hash(*) AS row_hash\nFROM price_changes\nWHERE bike_type = 'city'",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "row_hash",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "city",
+     "2026-01-01",
+     1506284177
+    ],
+    [
+     "city",
+     "2026-03-28",
+     1799832047
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT concat_ws(' | ', *) AS line\nFROM price_changes\nWHERE bike_type = 'city'",
+   "columns": [
+    {
+     "name": "line",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "city | 2026-01-01 | 1.00 | 1.50"
+    ],
+    [
+     "city | 2026-03-28 | 1.00 | 2.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b.bike_id,\n  struct(s.*) AS home_station\nFROM bikes AS b, stations AS s\nWHERE b.home_station_id = s.station_id\n  AND b.bike_id = 1",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "home_station",
+     "type": "struct"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "{\"station_id\":1,\"name\":\"Bahnhof\",\"postal_code\":6003,\"latitude\":47.0502,\"longitude\":8.3102,\"capacity\":24,\"opened_on\":2022-05-01}"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  customer_id,\n  first_name,\n  email,\n  plan\nFROM customers\nWHERE concat(*) IS NULL",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "first_name",
+     "type": "string"
+    },
+    {
+     "name": "email",
+     "type": "string"
+    },
+    {
+     "name": "plan",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     5,
+     "Elena",
+     null,
+     "basic"
+    ],
+    [
+     7,
+     "Sofia",
+     "sofia.brunner@example.com",
+     null
+    ],
+    [
+     8,
+     null,
+     "dispo@stadtkurier.example",
+     "business"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  rental_id,\n  bike_id,\n  customer_id,\n  start_station_id,\n  end_station_id\nFROM rentals\nWHERE 5 IN (* EXCEPT (started_at, ended_at, distance_km, price_chf, payment_method))\n  AND rental_id <= 8",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "end_station_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     3,
+     2,
+     3,
+     2,
+     5
+    ],
+    [
+     4,
+     10,
+     5,
+     4,
+     4
+    ],
+    [
+     5,
+     7,
+     4,
+     1,
+     3
+    ],
+    [
+     7,
+     8,
+     6,
+     5,
+     1
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nWHERE *",
+   "error": {
+    "class": "INVALID_USAGE_OF_STAR_OR_REGEX",
+    "message": "[INVALID_USAGE_OF_STAR_OR_REGEX] Invalid usage of '*' in Filter. SQLSTATE: 42000; line 3 pos 6"
+   }
+  },
+  {
+   "sql": "SELECT count(1)\nFROM price_changes\nGROUP BY *",
+   "error": {
+    "class": "INVALID_USAGE_OF_STAR_OR_REGEX",
+    "message": "[INVALID_USAGE_OF_STAR_OR_REGEX] Invalid usage of '*' in Aggregate. SQLSTATE: 42000; line 3 pos 9"
+   }
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nORDER BY *",
+   "error": {
+    "class": "INVALID_USAGE_OF_STAR_OR_REGEX",
+    "message": "[INVALID_USAGE_OF_STAR_OR_REGEX] Invalid usage of '*' in Sort. SQLSTATE: 42000; line 3 pos 9"
+   }
+  }
+ ]
+}

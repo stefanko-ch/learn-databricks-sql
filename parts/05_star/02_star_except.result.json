@@ -1,0 +1,525 @@
+{
+ "file": "02_star_except.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "SELECT * EXCEPT (latitude) FROM stations",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "longitude",
+     "type": "double"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     6003,
+     8.3102,
+     24,
+     "2022-05-01"
+    ],
+    [
+     2,
+     "Schwanenplatz",
+     6004,
+     8.3089,
+     16,
+     "2022-05-01"
+    ],
+    [
+     3,
+     "Verkehrshaus",
+     6006,
+     8.3373,
+     20,
+     "2023-04-01"
+    ],
+    [
+     4,
+     "Allmend",
+     6005,
+     8.3032,
+     12,
+     "2023-04-01"
+    ],
+    [
+     5,
+     "Kantonsspital",
+     6004,
+     8.298,
+     10,
+     "2024-06-15"
+    ],
+    [
+     6,
+     "Littau",
+     6014,
+     8.2571,
+     null,
+     "2026-04-15"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT * EXCEPT (latitude, longitude, opened_on)\nFROM stations",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     6003,
+     24
+    ],
+    [
+     2,
+     "Schwanenplatz",
+     6004,
+     16
+    ],
+    [
+     3,
+     "Verkehrshaus",
+     6006,
+     20
+    ],
+    [
+     4,
+     "Allmend",
+     6005,
+     12
+    ],
+    [
+     5,
+     "Kantonsspital",
+     6004,
+     10
+    ],
+    [
+     6,
+     "Littau",
+     6014,
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b.model,\n  s.* EXCEPT (latitude, longitude)\nFROM bikes AS b, stations AS s\nWHERE b.home_station_id = s.station_id\n  AND b.bike_id <= 2",
+   "columns": [
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    }
+   ],
+   "rows": [
+    [
+     "Tour 3",
+     1,
+     "Bahnhof",
+     6003,
+     24,
+     "2022-05-01"
+    ],
+    [
+     "Tour 3",
+     2,
+     "Schwanenplatz",
+     6004,
+     16,
+     "2022-05-01"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT * EXCEPT (station_id, latitude, longitude, opened_on, purchased_on, purchase_price)\nFROM bikes AS b, stations AS s\nWHERE b.home_station_id = s.station_id\n  AND b.bike_id <= 2",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "home_station_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     "city",
+     1,
+     "active",
+     "Bahnhof",
+     6003,
+     24
+    ],
+    [
+     2,
+     "Tour 3",
+     "city",
+     2,
+     "active",
+     "Schwanenplatz",
+     6004,
+     16
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  * EXCEPT (email),\n  lower(trim(email)) AS email\nFROM customers\nWHERE customer_id IN (4, 9)",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "first_name",
+     "type": "string"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    },
+    {
+     "name": "city",
+     "type": "string"
+    },
+    {
+     "name": "signed_up_on",
+     "type": "date"
+    },
+    {
+     "name": "plan",
+     "type": "string"
+    },
+    {
+     "name": "email",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     4,
+     "Anna",
+     "Meier",
+     "luzern",
+     "2025-03-07",
+     "basic",
+     "anna.meier@example.com"
+    ],
+    [
+     9,
+     "ANNA",
+     "MEIER",
+     "Luzern",
+     "2026-01-20",
+     "plus",
+     "anna.meier@example.com"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  * EXCEPT (purchase_price),\n  round(purchase_price) AS purchase_price\nFROM bikes\nWHERE bike_id = 1",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "purchased_on",
+     "type": "date"
+    },
+    {
+     "name": "home_station_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "string"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     "city",
+     "2023-04-12",
+     1,
+     "active",
+     "890"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT * EXCEPT (lat) FROM stations",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITH_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `lat` cannot be resolved. Did you mean one of the following? [`name`, `latitude`, `capacity`, `longitude`, `station_id`]. SQLSTATE: 42703; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT * EXCEPT (latitude, latitude) FROM stations",
+   "error": {
+    "class": "EXCEPT_OVERLAPPING_COLUMNS",
+    "message": "[EXCEPT_OVERLAPPING_COLUMNS] Columns in an EXCEPT list must be distinct and non-overlapping, but got (latitude, latitude). SQLSTATE: 42702; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT * EXCEPT (name)\nFROM stations AS a, stations AS b\nWHERE a.station_id = 1\n  AND b.station_id = 2",
+   "error": {
+    "class": "AMBIGUOUS_REFERENCE",
+    "message": "[AMBIGUOUS_REFERENCE] Reference `name` is ambiguous, could be: [`a`.`name`, `b`.`name`]. SQLSTATE: 42704; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT * EXCEPT (a.name, a.latitude, a.longitude, b.latitude, b.longitude, a.opened_on, b.opened_on)\nFROM stations AS a, stations AS b\nWHERE a.station_id = 1\n  AND b.station_id = 2",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     6003,
+     24,
+     2,
+     "Schwanenplatz",
+     6004,
+     16
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT * EXCEPT (bike_type, valid_from, unlock_fee, price_per_30_min)\nFROM price_changes",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT * EXCEPT latitude FROM stations",
+   "error": {
+    "class": "PARSE_SYNTAX_ERROR",
+    "message": "[PARSE_SYNTAX_ERROR] Syntax error at or near 'latitude'. SQLSTATE: 42601 (line 1, pos 16)"
+   }
+  },
+  {
+   "sql": "SELECT * FROM stations",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "latitude",
+     "type": "double"
+    },
+    {
+     "name": "longitude",
+     "type": "double"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     6003,
+     47.0502,
+     8.3102,
+     24,
+     "2022-05-01"
+    ],
+    [
+     2,
+     "Schwanenplatz",
+     6004,
+     47.0533,
+     8.3089,
+     16,
+     "2022-05-01"
+    ],
+    [
+     3,
+     "Verkehrshaus",
+     6006,
+     47.0539,
+     8.3373,
+     20,
+     "2023-04-01"
+    ],
+    [
+     4,
+     "Allmend",
+     6005,
+     47.0351,
+     8.3032,
+     12,
+     "2023-04-01"
+    ],
+    [
+     5,
+     "Kantonsspital",
+     6004,
+     47.0578,
+     8.298,
+     10,
+     "2024-06-15"
+    ],
+    [
+     6,
+     "Littau",
+     6014,
+     47.0531,
+     8.2571,
+     null,
+     "2026-04-15"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT * REPLACE (round(purchase_price) AS purchase_price)\nFROM bikes\nWHERE bike_id = 1",
+   "error": {
+    "class": "PARSE_SYNTAX_ERROR",
+    "message": "[PARSE_SYNTAX_ERROR] Syntax error at or near '('. SQLSTATE: 42601 (line 1, pos 17)"
+   }
+  }
+ ]
+}

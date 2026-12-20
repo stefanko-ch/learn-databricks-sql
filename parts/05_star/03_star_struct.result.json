@@ -1,0 +1,279 @@
+{
+ "file": "03_star_struct.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "CREATE OR REPLACE TEMPORARY VIEW stations_nested AS\nSELECT\n  station_id,\n  name,\n  named_struct('lat', latitude, 'lon', longitude, 'postal_code', postal_code) AS position\nFROM stations",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT *\nFROM stations_nested\nWHERE station_id <= 2",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "position",
+     "type": "struct"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     "{\"lat\":47.0502,\"lon\":8.3102,\"postal_code\":6003}"
+    ],
+    [
+     2,
+     "Schwanenplatz",
+     "{\"lat\":47.0533,\"lon\":8.3089,\"postal_code\":6004}"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  name,\n  position.*\nFROM stations_nested\nWHERE station_id <= 2",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "lat",
+     "type": "double"
+    },
+    {
+     "name": "lon",
+     "type": "double"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     47.0502,
+     8.3102,
+     6003
+    ],
+    [
+     "Schwanenplatz",
+     47.0533,
+     8.3089,
+     6004
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  n.name,\n  n.position.*\nFROM stations_nested AS n\nWHERE station_id <= 2",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "lat",
+     "type": "double"
+    },
+    {
+     "name": "lon",
+     "type": "double"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     47.0502,
+     8.3102,
+     6003
+    ],
+    [
+     "Schwanenplatz",
+     47.0533,
+     8.3089,
+     6004
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  name,\n  position.* EXCEPT (postal_code)\nFROM stations_nested\nWHERE station_id <= 2",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "lat",
+     "type": "double"
+    },
+    {
+     "name": "lon",
+     "type": "double"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     47.0502,
+     8.3102
+    ],
+    [
+     "Schwanenplatz",
+     47.0533,
+     8.3089
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT * EXCEPT (position.postal_code)\nFROM stations_nested\nWHERE station_id <= 2",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "position",
+     "type": "struct"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     "{\"lat\":47.0502,\"lon\":8.3102}"
+    ],
+    [
+     2,
+     "Schwanenplatz",
+     "{\"lat\":47.0533,\"lon\":8.3089}"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT * EXCEPT (position.postal_code, position.lon)\nFROM stations_nested\nWHERE station_id <= 2",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "position",
+     "type": "struct"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     "{\"lat\":47.0502}"
+    ],
+    [
+     2,
+     "Schwanenplatz",
+     "{\"lat\":47.0533}"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT * EXCEPT (position.lat, position.lon, position.postal_code)\nFROM stations_nested\nWHERE station_id <= 2",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "position",
+     "type": "struct"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     "{}"
+    ],
+    [
+     2,
+     "Schwanenplatz",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT * EXCEPT (position, position.lat)\nFROM stations_nested",
+   "error": {
+    "class": "EXCEPT_OVERLAPPING_COLUMNS",
+    "message": "[EXCEPT_OVERLAPPING_COLUMNS] Columns in an EXCEPT list must be distinct and non-overlapping, but got (position, position.lat). SQLSTATE: 42702; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT name.* FROM stations_nested",
+   "error": {
+    "class": "STAR_EXPAND_NON_STRUCT_TYPE",
+    "message": "[STAR_EXPAND_NON_STRUCT_TYPE] Cannot star expand ('.*') attribute `name` with data type \"STRING\". Star expansion is only supported on STRUCT types. SQLSTATE: 42K09; line 1 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT\n  doc.rental_id,\n  doc.bike.*\nFROM (\n  SELECT from_json(raw, 'rental_id INT, bike STRUCT<id: INT, type: STRING>') AS doc\n  FROM rentals_raw\n)\nWHERE doc.rental_id <= 3",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "id",
+     "type": "int"
+    },
+    {
+     "name": "type",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     "city"
+    ],
+    [
+     2,
+     6,
+     "e-bike"
+    ],
+    [
+     3,
+     2,
+     "city"
+    ]
+   ]
+  }
+ ]
+}
