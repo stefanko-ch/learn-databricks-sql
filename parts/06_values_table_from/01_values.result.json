@@ -1,0 +1,368 @@
+{
+ "file": "01_values.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "VALUES ('Bahnhof', 24)",
+   "columns": [
+    {
+     "name": "col1",
+     "type": "string"
+    },
+    {
+     "name": "col2",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ]
+   ]
+  },
+  {
+   "sql": "VALUES\n  ('Bahnhof', 24),\n  ('Schwanenplatz', 16),\n  ('Verkehrshaus', 20)",
+   "columns": [
+    {
+     "name": "col1",
+     "type": "string"
+    },
+    {
+     "name": "col2",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ],
+    [
+     "Schwanenplatz",
+     16
+    ],
+    [
+     "Verkehrshaus",
+     20
+    ]
+   ]
+  },
+  {
+   "sql": "VALUES 1, 2, 3",
+   "columns": [
+    {
+     "name": "col1",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT *\nFROM VALUES\n  ('Bahnhof', 24),\n  ('Schwanenplatz', 16) AS t(station, capacity)",
+   "columns": [
+    {
+     "name": "station",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ],
+    [
+     "Schwanenplatz",
+     16
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT station\nFROM VALUES\n  ('Bahnhof', 24),\n  ('Schwanenplatz', 16) t(station, capacity)",
+   "columns": [
+    {
+     "name": "station",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof"
+    ],
+    [
+     "Schwanenplatz"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  t.col1,\n  t.col2\nFROM VALUES\n  ('Bahnhof', 24),\n  ('Schwanenplatz', 16) AS t",
+   "columns": [
+    {
+     "name": "col1",
+     "type": "string"
+    },
+    {
+     "name": "col2",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ],
+    [
+     "Schwanenplatz",
+     16
+    ]
+   ]
+  },
+  {
+   "sql": "VALUES (1 + 1, upper('velo'), current_date() > DATE'2020-01-01')",
+   "columns": [
+    {
+     "name": "col1",
+     "type": "int"
+    },
+    {
+     "name": "col2",
+     "type": "string"
+    },
+    {
+     "name": "col3",
+     "type": "boolean"
+    }
+   ],
+   "rows": [
+    [
+     2,
+     "VELO",
+     true
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  *,\n  typeof(capacity) AS type_of_capacity\nFROM VALUES\n  ('Littau', NULL),\n  ('Kantonsspital', 10) AS t(station, capacity)",
+   "columns": [
+    {
+     "name": "station",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "type_of_capacity",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Littau",
+     null,
+     "int"
+    ],
+    [
+     "Kantonsspital",
+     10,
+     "int"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  *,\n  typeof(n) AS type_of_n\nFROM VALUES\n  (1),\n  (2.5),\n  (3e0) AS t(n)",
+   "columns": [
+    {
+     "name": "n",
+     "type": "double"
+    },
+    {
+     "name": "type_of_n",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1.0,
+     "double"
+    ],
+    [
+     2.5,
+     "double"
+    ],
+    [
+     3.0,
+     "double"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT *\nFROM VALUES\n  ('rental 4', array('shopping', 'kids')),\n  ('rental 13', array()) AS t(rental, tags)",
+   "columns": [
+    {
+     "name": "rental",
+     "type": "string"
+    },
+    {
+     "name": "tags",
+     "type": "array"
+    }
+   ],
+   "rows": [
+    [
+     "rental 4",
+     "[\"shopping\",\"kids\"]"
+    ],
+    [
+     "rental 13",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT *\nFROM VALUES\n  (named_struct('lat', 47.0502, 'lon', 8.3102), map('os', 'iOS', 'version', '2.4.1')) AS t(position, app)",
+   "columns": [
+    {
+     "name": "position",
+     "type": "struct"
+    },
+    {
+     "name": "app",
+     "type": "map"
+    }
+   ],
+   "rows": [
+    [
+     "{\"lat\":47.0502,\"lon\":8.3102}",
+     "{\"os\":\"iOS\",\"version\":\"2.4.1\"}"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.plan,\n  p.monthly_fee\nFROM customers AS c, VALUES\n  ('basic', 0),\n  ('plus', 9),\n  ('business', 49) AS p(plan, monthly_fee)\nWHERE c.plan = p.plan\n  AND c.customer_id <= 3",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "plan",
+     "type": "string"
+    },
+    {
+     "name": "monthly_fee",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     3,
+     "basic",
+     0
+    ],
+    [
+     1,
+     "plus",
+     9
+    ],
+    [
+     2,
+     "plus",
+     9
+    ]
+   ]
+  },
+  {
+   "sql": "VALUES\n  ('Verkehrshaus', 20),\n  ('Bahnhof', 24),\n  ('Schwanenplatz', 16)\nORDER BY col2 DESC\nLIMIT 2",
+   "columns": [
+    {
+     "name": "col1",
+     "type": "string"
+    },
+    {
+     "name": "col2",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ],
+    [
+     "Verkehrshaus",
+     20
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  'Bahnhof' AS station,\n  24 AS capacity",
+   "columns": [
+    {
+     "name": "station",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ]
+   ]
+  },
+  {
+   "sql": "VALUES\n  ('Bahnhof', 24),\n  ('Schwanenplatz')",
+   "error": {
+    "class": "INVALID_INLINE_TABLE.NUM_COLUMNS_MISMATCH",
+    "message": "[INVALID_INLINE_TABLE.NUM_COLUMNS_MISMATCH] Invalid inline table. Inline table expected 2 columns but found 1 columns in row 1. SQLSTATE: 42000\n== SQL (line 1, position 1) ==\nVALUES\n^^^^^^\n  ('Bahnhof', 24),\n^^^^^^^^^^^^^^^^^^\n  ('Schwanenplatz')\n^^^^^^^^^^^^^^^^^^^"
+   }
+  },
+  {
+   "sql": "VALUES\n  (1),\n  (array(2))",
+   "error": {
+    "class": "INVALID_INLINE_TABLE.INCOMPATIBLE_TYPES_IN_INLINE_TABLE",
+    "message": "[INVALID_INLINE_TABLE.INCOMPATIBLE_TYPES_IN_INLINE_TABLE] Invalid inline table. Found incompatible types in the column `col1` for inline table. SQLSTATE: 42000; line 1 pos 0"
+   }
+  },
+  {
+   "sql": "SELECT *\nFROM VALUES ('Bahnhof', 24) AS t(station, capacity, postal_code)",
+   "error": {
+    "class": "INVALID_INLINE_TABLE.NUM_COLUMNS_MISMATCH",
+    "message": "[INVALID_INLINE_TABLE.NUM_COLUMNS_MISMATCH] Invalid inline table. Inline table expected 3 columns but found 2 columns in row 0. SQLSTATE: 42000\n== SQL (line 2, position 6) ==\nFROM VALUES ('Bahnhof', 24) AS t(station, capacity, postal_code)\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+   }
+  },
+  {
+   "sql": "SELECT *\nFROM stations AS s, VALUES (s.name) AS t(n)",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITHOUT_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITHOUT_SUGGESTION] A column, variable, or function parameter with name `s`.`name` cannot be resolved.  SQLSTATE: 42703; line 2 pos 28"
+   }
+  },
+  {
+   "sql": "VALUES ((SELECT max(capacity) FROM stations))",
+   "error": {
+    "class": "UNSUPPORTED_SUBQUERY_EXPRESSION_CATEGORY.SCALAR_SUBQUERY_IN_VALUES",
+    "message": "[UNSUPPORTED_SUBQUERY_EXPRESSION_CATEGORY.SCALAR_SUBQUERY_IN_VALUES] Unsupported subquery expression: Scalar subqueries in the VALUES clause. SQLSTATE: 0A000; line 1 pos 0"
+   }
+  }
+ ]
+}

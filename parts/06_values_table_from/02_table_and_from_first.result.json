@@ -1,0 +1,273 @@
+{
+ "file": "02_table_and_from_first.sql",
+ "ran_on": "2026-11-11",
+ "statements": [
+  {
+   "sql": "TABLE price_changes",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "city",
+     "2026-01-01",
+     "1.00",
+     "1.50"
+    ],
+    [
+     "e-bike",
+     "2026-01-01",
+     "1.50",
+     "3.00"
+    ],
+    [
+     "cargo",
+     "2026-01-01",
+     "2.00",
+     "4.00"
+    ],
+    [
+     "city",
+     "2026-03-28",
+     "1.00",
+     "2.00"
+    ],
+    [
+     "e-bike",
+     "2026-03-28",
+     "2.00",
+     "3.50"
+    ],
+    [
+     "cargo",
+     "2026-03-28",
+     "2.00",
+     "4.50"
+    ]
+   ]
+  },
+  {
+   "sql": "TABLE stations\nORDER BY capacity DESC\nLIMIT 2",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "latitude",
+     "type": "double"
+    },
+    {
+     "name": "longitude",
+     "type": "double"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof",
+     6003,
+     47.0502,
+     8.3102,
+     24,
+     "2022-05-01"
+    ],
+    [
+     3,
+     "Verkehrshaus",
+     6006,
+     47.0539,
+     8.3373,
+     20,
+     "2023-04-01"
+    ]
+   ]
+  },
+  {
+   "sql": "TABLE station",
+   "error": {
+    "class": "TABLE_OR_VIEW_NOT_FOUND",
+    "message": "[TABLE_OR_VIEW_NOT_FOUND] The table or view `station` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.`session`, `system`.`builtin`, `system`.`ai`, `sql_playground`.`velo`].\nIf you did not qualify the name with a schema, verify the current_schema() output, or qualify the name with the correct schema and catalog.\nTo tolerate the error on drop use DROP VIEW IF EXISTS or DROP TABLE IF EXISTS. SQLSTATE: 42P01; line 1 pos 6"
+   }
+  },
+  {
+   "sql": "FROM price_changes",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "city",
+     "2026-01-01",
+     "1.00",
+     "1.50"
+    ],
+    [
+     "e-bike",
+     "2026-01-01",
+     "1.50",
+     "3.00"
+    ],
+    [
+     "cargo",
+     "2026-01-01",
+     "2.00",
+     "4.00"
+    ],
+    [
+     "city",
+     "2026-03-28",
+     "1.00",
+     "2.00"
+    ],
+    [
+     "e-bike",
+     "2026-03-28",
+     "2.00",
+     "3.50"
+    ],
+    [
+     "cargo",
+     "2026-03-28",
+     "2.00",
+     "4.50"
+    ]
+   ]
+  },
+  {
+   "sql": "FROM\n  (VALUES ('city'), ('cargo')) AS t(bike_type),\n  (VALUES (2026), (2027)) AS y(season)",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "season",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "city",
+     2026
+    ],
+    [
+     "city",
+     2027
+    ],
+    [
+     "cargo",
+     2026
+    ],
+    [
+     "cargo",
+     2027
+    ]
+   ]
+  },
+  {
+   "sql": "FROM stations\n|> SELECT name, capacity\n|> WHERE capacity > 15",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ],
+    [
+     "Schwanenplatz",
+     16
+    ],
+    [
+     "Verkehrshaus",
+     20
+    ]
+   ]
+  },
+  {
+   "sql": "(SELECT name FROM stations WHERE station_id = 1)",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT label\nFROM (\n  SELECT model || ' #' || bike_id AS label\n  FROM bikes\n  WHERE bike_id <= 2\n)",
+   "columns": [
+    {
+     "name": "label",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Tour 3 #1"
+    ],
+    [
+     "Tour 3 #2"
+    ]
+   ]
+  }
+ ]
+}
