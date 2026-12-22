@@ -1,6 +1,6 @@
 {
  "file": "00_version.sql",
- "ran_on": "2026-11-11",
+ "ran_on": "2026-12-22",
  "statements": [
   {
    "sql": "SELECT current_version().dbsql_version AS dbsql_version, current_version().dbr_version AS dbr_version",
@@ -16,7 +16,7 @@
    ],
    "rows": [
     [
-     "2026.44",
+     "2026.49",
      null
     ]
    ]
