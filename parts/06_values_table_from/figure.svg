@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 575 342" width="575" height="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<rect width="575" height="342" fill="#ffffff"/>
+<text x="40" y="52" font-size="17" font-weight="700" fill="#1b1f23" xml:space="preserve">SELECT *</text><text x="40" y="78" font-size="17" font-weight="700" fill="#1b1f23" xml:space="preserve">FROM VALUES</text><text x="40" y="104" font-size="17" font-weight="700" fill="#1b1f23" xml:space="preserve">  (&#x27;Bahnhof&#x27;, 24),</text><text x="40" y="130" font-size="17" font-weight="700" fill="#1b1f23" xml:space="preserve">  (&#x27;Schwanenplatz&#x27;, 16) AS t(station, capacity)</text>
+<text x="40" y="182" font-size="12" fill="#8a939c" font-family="-apple-system, Helvetica, Arial, sans-serif"></text>
+<text x="40" y="182" font-size="12" fill="#8a939c" font-family="-apple-system, Helvetica, Arial, sans-serif">the result: a table that exists only in this query</text>
+
+<rect x="40" y="196" width="228" height="46" fill="#e3f0fb"/>
+<text x="53" y="215" text-anchor="start" font-weight="700" fill="#1b1f23">station</text>
+<text x="53" y="233" text-anchor="start" font-size="11" fill="#8a939c">string</text>
+<text x="53" y="262" text-anchor="start" fill="#1b1f23">Bahnhof</text>
+<text x="53" y="292" text-anchor="start" fill="#1b1f23">Schwanenplatz</text>
+<text x="255" y="215" text-anchor="end" font-weight="700" fill="#1b1f23">capacity</text>
+<text x="255" y="233" text-anchor="end" font-size="11" fill="#8a939c">int</text>
+<text x="255" y="262" text-anchor="end" fill="#1b1f23">24</text>
+<text x="255" y="292" text-anchor="end" fill="#1b1f23">16</text>
+<line x1="40" x2="268" y1="242" y2="242" stroke="#d9dee3"/>
+<line x1="40" x2="268" y1="272" y2="272" stroke="#d9dee3"/>
+<line x1="40" x2="268" y1="302" y2="302" stroke="#d9dee3"/>
+
+</svg>
