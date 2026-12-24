@@ -1,0 +1,519 @@
+{
+ "file": "03_logical.sql",
+ "ran_on": "2026-12-24",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT rental_id, distance_km, price_chf\nFROM rentals\nWHERE distance_km > 5\n  AND price_chf < 5\nORDER BY rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "distance_km",
+     "type": "decimal"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     2,
+     "6.1",
+     "4.50"
+    ],
+    [
+     3,
+     "5.4",
+     "4.00"
+    ],
+    [
+     5,
+     "6.4",
+     "4.50"
+    ],
+    [
+     9,
+     "6.0",
+     "4.50"
+    ],
+    [
+     10,
+     "7.2",
+     "4.00"
+    ],
+    [
+     12,
+     "6.6",
+     "2.50"
+    ],
+    [
+     17,
+     "6.1",
+     "4.50"
+    ],
+    [
+     18,
+     "8.0",
+     "4.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id, payment_method, price_chf\nFROM rentals\nWHERE payment_method = 'invoice'\n   OR price_chf > 10\nORDER BY rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     4,
+     "twint",
+     "18.00"
+    ],
+    [
+     10,
+     "invoice",
+     "4.00"
+    ],
+    [
+     11,
+     "twint",
+     "18.00"
+    ],
+    [
+     19,
+     "card",
+     "24.50"
+    ],
+    [
+     20,
+     "invoice",
+     "9.00"
+    ],
+    [
+     22,
+     "card",
+     "12.50"
+    ],
+    [
+     28,
+     "invoice",
+     "5.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id, payment_method, distance_km, price_chf\nFROM rentals\nWHERE payment_method = 'card'\n  AND distance_km > 8\n   OR price_chf > 10\nORDER BY rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    },
+    {
+     "name": "distance_km",
+     "type": "decimal"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     4,
+     "twint",
+     "7.8",
+     "18.00"
+    ],
+    [
+     8,
+     "card",
+     "9.5",
+     "5.50"
+    ],
+    [
+     11,
+     "twint",
+     "11.3",
+     "18.00"
+    ],
+    [
+     19,
+     "card",
+     "14.2",
+     "24.50"
+    ],
+    [
+     22,
+     "card",
+     "12.4",
+     "12.50"
+    ],
+    [
+     24,
+     "card",
+     "8.8",
+     "5.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id, payment_method, distance_km, price_chf\nFROM rentals\nWHERE payment_method = 'card'\n  AND (distance_km > 8 OR price_chf > 10)\nORDER BY rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    },
+    {
+     "name": "distance_km",
+     "type": "decimal"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     8,
+     "card",
+     "9.5",
+     "5.50"
+    ],
+    [
+     19,
+     "card",
+     "14.2",
+     "24.50"
+    ],
+    [
+     22,
+     "card",
+     "12.4",
+     "12.50"
+    ],
+    [
+     24,
+     "card",
+     "8.8",
+     "5.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id, payment_method\nFROM rentals\nWHERE NOT payment_method = 'card'\nORDER BY rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     2,
+     "twint"
+    ],
+    [
+     4,
+     "twint"
+    ],
+    [
+     7,
+     "twint"
+    ],
+    [
+     9,
+     "twint"
+    ],
+    [
+     10,
+     "invoice"
+    ],
+    [
+     11,
+     "twint"
+    ],
+    [
+     15,
+     "twint"
+    ],
+    [
+     17,
+     "twint"
+    ],
+    [
+     20,
+     "invoice"
+    ],
+    [
+     23,
+     "twint"
+    ],
+    [
+     25,
+     "twint"
+    ],
+    [
+     27,
+     "twint"
+    ],
+    [
+     28,
+     "invoice"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id, payment_method\nFROM rentals\nWHERE payment_method = 'card'",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "card"
+    ],
+    [
+     3,
+     "card"
+    ],
+    [
+     5,
+     "card"
+    ],
+    [
+     6,
+     "card"
+    ],
+    [
+     8,
+     "card"
+    ],
+    [
+     12,
+     "card"
+    ],
+    [
+     13,
+     "card"
+    ],
+    [
+     14,
+     "card"
+    ],
+    [
+     16,
+     "card"
+    ],
+    [
+     18,
+     "card"
+    ],
+    [
+     19,
+     "card"
+    ],
+    [
+     22,
+     "card"
+    ],
+    [
+     24,
+     "card"
+    ],
+    [
+     26,
+     "card"
+    ],
+    [
+     29,
+     "card"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id, payment_method\nFROM rentals\nWHERE NOT payment_method = 'card'",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     2,
+     "twint"
+    ],
+    [
+     4,
+     "twint"
+    ],
+    [
+     7,
+     "twint"
+    ],
+    [
+     9,
+     "twint"
+    ],
+    [
+     10,
+     "invoice"
+    ],
+    [
+     11,
+     "twint"
+    ],
+    [
+     15,
+     "twint"
+    ],
+    [
+     17,
+     "twint"
+    ],
+    [
+     20,
+     "invoice"
+    ],
+    [
+     23,
+     "twint"
+    ],
+    [
+     25,
+     "twint"
+    ],
+    [
+     27,
+     "twint"
+    ],
+    [
+     28,
+     "invoice"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id, payment_method\nFROM rentals\nWHERE payment_method <> 'card' OR payment_method IS NULL\nORDER BY rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     2,
+     "twint"
+    ],
+    [
+     4,
+     "twint"
+    ],
+    [
+     7,
+     "twint"
+    ],
+    [
+     9,
+     "twint"
+    ],
+    [
+     10,
+     "invoice"
+    ],
+    [
+     11,
+     "twint"
+    ],
+    [
+     15,
+     "twint"
+    ],
+    [
+     17,
+     "twint"
+    ],
+    [
+     20,
+     "invoice"
+    ],
+    [
+     21,
+     null
+    ],
+    [
+     23,
+     "twint"
+    ],
+    [
+     25,
+     "twint"
+    ],
+    [
+     27,
+     "twint"
+    ],
+    [
+     28,
+     "invoice"
+    ],
+    [
+     30,
+     null
+    ]
+   ]
+  }
+ ]
+}

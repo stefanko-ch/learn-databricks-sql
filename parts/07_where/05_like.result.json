@@ -1,0 +1,367 @@
+{
+ "file": "05_like.sql",
+ "ran_on": "2026-12-24",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nWHERE name LIKE 'B%'\nORDER BY name",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nWHERE name LIKE '______'\nORDER BY name",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT first_name, last_name\nFROM customers\nWHERE last_name LIKE '%er'\nORDER BY last_name, first_name",
+   "columns": [
+    {
+     "name": "first_name",
+     "type": "string"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Sofia",
+     "Brunner"
+    ],
+    [
+     "Elena",
+     "Fischer"
+    ],
+    [
+     "Luca",
+     "Keller"
+    ],
+    [
+     "Anna",
+     "Meier"
+    ],
+    [
+     "Jonas",
+     "Müller"
+    ],
+    [
+     "Noah",
+     "Weber"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT customer_id, city\nFROM customers\nWHERE city LIKE 'Luzern'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "city",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Luzern"
+    ],
+    [
+     2,
+     "Luzern"
+    ],
+    [
+     5,
+     "Luzern"
+    ],
+    [
+     8,
+     "Luzern"
+    ],
+    [
+     9,
+     "Luzern"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT customer_id, city\nFROM customers\nWHERE city LIKE '%uzern%'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "city",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Luzern"
+    ],
+    [
+     2,
+     "Luzern"
+    ],
+    [
+     4,
+     "luzern"
+    ],
+    [
+     5,
+     "Luzern"
+    ],
+    [
+     8,
+     "Luzern"
+    ],
+    [
+     9,
+     "Luzern"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT customer_id, city\nFROM customers\nWHERE lower(city) = 'luzern'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "city",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Luzern"
+    ],
+    [
+     2,
+     "Luzern"
+    ],
+    [
+     4,
+     "luzern"
+    ],
+    [
+     5,
+     "Luzern"
+    ],
+    [
+     6,
+     "LUZERN"
+    ],
+    [
+     8,
+     "Luzern"
+    ],
+    [
+     9,
+     "Luzern"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT customer_id, city\nFROM customers\nWHERE city ILIKE 'luzern'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "city",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Luzern"
+    ],
+    [
+     2,
+     "Luzern"
+    ],
+    [
+     4,
+     "luzern"
+    ],
+    [
+     5,
+     "Luzern"
+    ],
+    [
+     6,
+     "LUZERN"
+    ],
+    [
+     8,
+     "Luzern"
+    ],
+    [
+     9,
+     "Luzern"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT first_name, last_name\nFROM customers\nWHERE last_name LIKE '%/_%' ESCAPE '/'",
+   "columns": [
+    {
+     "name": "first_name",
+     "type": "string"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT email\nFROM customers\nWHERE email RLIKE '@example\\\\.com$'\nORDER BY email",
+   "columns": [
+    {
+     "name": "email",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "anna.meier@example.com"
+    ],
+    [
+     "jonas.mueller@example.com"
+    ],
+    [
+     "luca.keller@example.com"
+    ],
+    [
+     "mia.schmid@example.com"
+    ],
+    [
+     "noah.weber@example.com"
+    ],
+    [
+     "sofia.brunner@example.com"
+    ],
+    [
+     "tim.baumann@example.com"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT email\nFROM customers\nWHERE email RLIKE '^\\\\s*.+@example\\\\.com\\\\s*$'\nORDER BY email",
+   "columns": [
+    {
+     "name": "email",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "anna.meier@example.com"
+    ],
+    [
+     "jonas.mueller@example.com"
+    ],
+    [
+     "luca.keller@example.com"
+    ],
+    [
+     "mia.schmid@example.com"
+    ],
+    [
+     "noah.weber@example.com"
+    ],
+    [
+     "sofia.brunner@example.com"
+    ],
+    [
+     "tim.baumann@example.com"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT customer_id FROM customers WHERE plan LIKE 'plus'",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     6
+    ],
+    [
+     9
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT customer_id FROM customers WHERE plan = 'plus'",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     6
+    ],
+    [
+     9
+    ]
+   ]
+  }
+ ]
+}

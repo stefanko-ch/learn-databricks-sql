@@ -47,6 +47,7 @@ Part 1 of the series shows every table and its odd rows.
 | 4 | [The SELECT list: columns, expressions, aliases, DISTINCT](https://stefanko-ch.medium.com/learn-databricks-sql-part-4-the-select-list-columns-expressions-aliases-distinct-c73651a3cd20) | [`parts/04_select_list/`](parts/04_select_list/) |
 | 5 | [The star: *, EXCEPT, structs](https://stefanko-ch.medium.com/learn-databricks-sql-part-5-the-star-except-structs-24fe1cc94530) | [`parts/05_star/`](parts/05_star/) |
 | 6 | [VALUES, TABLE and FROM first](https://stefanko.ch/p/databricks-sql-06-values-table-from/) | [`parts/06_values_table_from/`](parts/06_values_table_from/) |
+| 7 | [WHERE: filters, NULLs, and the traps](https://stefanko.ch/p/databricks-sql-07-where/) | [`parts/07_where/`](parts/07_where/) |
 
 ## Exercises
 
