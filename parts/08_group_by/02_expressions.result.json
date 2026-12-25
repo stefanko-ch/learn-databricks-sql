@@ -1,0 +1,275 @@
+{
+ "file": "02_expressions.sql",
+ "ran_on": "2026-12-25",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  cast(started_at AS DATE) AS day,\n  count(*) AS rentals\nFROM rentals\nGROUP BY cast(started_at AS DATE)\nORDER BY day",
+   "columns": [
+    {
+     "name": "day",
+     "type": "date"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "2026-03-23",
+     4
+    ],
+    [
+     "2026-03-24",
+     4
+    ],
+    [
+     "2026-03-25",
+     4
+    ],
+    [
+     "2026-03-26",
+     4
+    ],
+    [
+     "2026-03-27",
+     2
+    ],
+    [
+     "2026-03-28",
+     4
+    ],
+    [
+     "2026-03-29",
+     2
+    ],
+    [
+     "2026-03-30",
+     3
+    ],
+    [
+     "2026-03-31",
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  cast(started_at AS DATE) AS day,\n  count(*) AS rentals\nFROM rentals\nGROUP BY day\nORDER BY day",
+   "columns": [
+    {
+     "name": "day",
+     "type": "date"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "2026-03-23",
+     4
+    ],
+    [
+     "2026-03-24",
+     4
+    ],
+    [
+     "2026-03-25",
+     4
+    ],
+    [
+     "2026-03-26",
+     4
+    ],
+    [
+     "2026-03-27",
+     2
+    ],
+    [
+     "2026-03-28",
+     4
+    ],
+    [
+     "2026-03-29",
+     2
+    ],
+    [
+     "2026-03-30",
+     3
+    ],
+    [
+     "2026-03-31",
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  lower(city) AS city,\n  count(*) AS customers\nFROM customers\nGROUP BY city\nORDER BY\n  city,\n  customers",
+   "columns": [
+    {
+     "name": "city",
+     "type": "string"
+    },
+    {
+     "name": "customers",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "emmen",
+     1
+    ],
+    [
+     "kriens",
+     1
+    ],
+    [
+     "küssnacht",
+     1
+    ],
+    [
+     "luzern",
+     1
+    ],
+    [
+     "luzern",
+     1
+    ],
+    [
+     "luzern",
+     5
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  lower(city) AS city,\n  count(*) AS customers\nFROM customers\nGROUP BY lower(city)\nORDER BY\n  customers DESC,\n  lower(city)",
+   "columns": [
+    {
+     "name": "city",
+     "type": "string"
+    },
+    {
+     "name": "customers",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "luzern",
+     7
+    ],
+    [
+     "emmen",
+     1
+    ],
+    [
+     "kriens",
+     1
+    ],
+    [
+     "küssnacht",
+     1
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  count(*) AS bikes\nFROM bikes\nGROUP BY 1\nORDER BY bike_type",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     2
+    ],
+    [
+     "city",
+     5
+    ],
+    [
+     "e-bike",
+     5
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  count(*) AS bikes\nFROM bikes\nGROUP BY 3",
+   "error": {
+    "class": "GROUP_BY_POS_OUT_OF_RANGE",
+    "message": "[GROUP_BY_POS_OUT_OF_RANGE] GROUP BY position 3 is not in select list (valid range is [1, 2]). SQLSTATE: 42805; line 5 pos 9"
+   }
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  count(*) AS bikes\nFROM bikes\nGROUP BY 2",
+   "error": {
+    "class": "GROUP_BY_POS_AGGREGATE",
+    "message": "[GROUP_BY_POS_AGGREGATE] GROUP BY 2 refers to an expression count(1) AS bikes that contains an aggregate function. Aggregate functions are not allowed in GROUP BY. SQLSTATE: 42903; line 5 pos 9"
+   }
+  },
+  {
+   "sql": "SELECT count(*) AS bikes\nFROM bikes\nGROUP BY count(*)",
+   "error": {
+    "class": "GROUP_BY_AGGREGATE",
+    "message": "[GROUP_BY_AGGREGATE] Aggregate functions are not allowed in GROUP BY, but found count(1). SQLSTATE: 42903; line 3 pos 9"
+   }
+  },
+  {
+   "sql": "SELECT\n  CASE\n    WHEN distance_km < 5 THEN 'short'\n    WHEN distance_km < 10 THEN 'medium'\n    WHEN distance_km >= 10 THEN 'long'\n  END AS ride,\n  count(*) AS rentals,\n  round(avg(price_chf), 2) AS avg_price\nFROM rentals\nGROUP BY ride\nORDER BY rentals DESC",
+   "columns": [
+    {
+     "name": "ride",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "avg_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "medium",
+     15,
+     "6.00"
+    ],
+    [
+     "short",
+     11,
+     "2.95"
+    ],
+    [
+     "long",
+     3,
+     "18.33"
+    ],
+    [
+     null,
+     1,
+     null
+    ]
+   ]
+  }
+ ]
+}

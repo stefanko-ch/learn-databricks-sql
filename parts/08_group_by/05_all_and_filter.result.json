@@ -1,0 +1,301 @@
+{
+ "file": "05_all_and_filter.sql",
+ "ran_on": "2026-12-25",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  status,\n  count(*) AS bikes\nFROM bikes\nGROUP BY ALL\nORDER BY\n  bike_type,\n  status",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "status",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "active",
+     1
+    ],
+    [
+     "cargo",
+     "maintenance",
+     1
+    ],
+    [
+     "city",
+     "active",
+     5
+    ],
+    [
+     "e-bike",
+     "active",
+     4
+    ],
+    [
+     "e-bike",
+     "retired",
+     1
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT count(*) AS bikes\nFROM bikes\nGROUP BY ALL",
+   "columns": [
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     12
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT home_station_id + count(*) AS mix\nFROM bikes\nGROUP BY ALL",
+   "error": {
+    "class": "UNRESOLVED_ALL_IN_GROUP_BY",
+    "message": "[UNRESOLVED_ALL_IN_GROUP_BY] Cannot infer grouping columns for GROUP BY ALL based on the select clause. Please explicitly specify the grouping columns. SQLSTATE: 42803; line 3 pos 0"
+   }
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  status,\n  model,\n  count(*) AS bikes\nFROM bikes\nGROUP BY ALL\nORDER BY\n  bike_type,\n  status,\n  model",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "status",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "active",
+     "Cargo L",
+     1
+    ],
+    [
+     "cargo",
+     "maintenance",
+     "Cargo L",
+     1
+    ],
+    [
+     "city",
+     "active",
+     "Tour 3",
+     3
+    ],
+    [
+     "city",
+     "active",
+     "Urban S",
+     2
+    ],
+    [
+     "e-bike",
+     "active",
+     "Volt E1",
+     1
+    ],
+    [
+     "e-bike",
+     "active",
+     "Volt E2",
+     3
+    ],
+    [
+     "e-bike",
+     "retired",
+     "Volt E1",
+     1
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals,\n  count(*) FILTER (WHERE payment_method = 'card') AS by_card,\n  sum(price_chf) FILTER (WHERE payment_method = 'card') AS card_revenue\nFROM rentals\nGROUP BY start_station_id\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "by_card",
+     "type": "bigint"
+    },
+    {
+     "name": "card_revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     10,
+     7,
+     "21.50"
+    ],
+    [
+     2,
+     5,
+     5,
+     "45.50"
+    ],
+    [
+     3,
+     5,
+     1,
+     "5.00"
+    ],
+    [
+     4,
+     6,
+     0,
+     null
+    ],
+    [
+     5,
+     4,
+     2,
+     "17.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count_if(payment_method = 'card') AS by_card,\n  sum(CASE WHEN payment_method = 'card' THEN price_chf END) AS card_revenue\nFROM rentals\nGROUP BY start_station_id\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "by_card",
+     "type": "bigint"
+    },
+    {
+     "name": "card_revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     7,
+     "21.50"
+    ],
+    [
+     2,
+     5,
+     "45.50"
+    ],
+    [
+     3,
+     1,
+     "5.00"
+    ],
+    [
+     4,
+     0,
+     null
+    ],
+    [
+     5,
+     2,
+     "17.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  payment_method,\n  count(*) FILTER (WHERE price_chf > 20) AS expensive,\n  sum(price_chf) FILTER (WHERE price_chf > 20) AS revenue\nFROM rentals\nGROUP BY payment_method\nORDER BY payment_method",
+   "columns": [
+    {
+     "name": "payment_method",
+     "type": "string"
+    },
+    {
+     "name": "expensive",
+     "type": "bigint"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     null,
+     0,
+     null
+    ],
+    [
+     "card",
+     1,
+     "24.50"
+    ],
+    [
+     "invoice",
+     0,
+     null
+    ],
+    [
+     "twint",
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  count(DISTINCT customer_id) AS customers,\n  count(DISTINCT customer_id) FILTER (WHERE price_chf > 10) AS big_spenders\nFROM rentals",
+   "columns": [
+    {
+     "name": "customers",
+     "type": "bigint"
+    },
+    {
+     "name": "big_spenders",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     10,
+     3
+    ]
+   ]
+  }
+ ]
+}
