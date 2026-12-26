@@ -1,6 +1,6 @@
 {
  "file": "05_all_and_filter.sql",
- "ran_on": "2026-12-25",
+ "ran_on": "2026-12-26",
  "statements": [
   {
    "sql": "USE sql_playground.velo",

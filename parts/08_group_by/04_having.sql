@@ -109,3 +109,22 @@ SELECT
 FROM customers
 WHERE lower(trim(email)) = 'anna.meier@example.com'
 ORDER BY customer_id;
+
+-- WHERE or HAVING on the grouped column: both plans filter in the table scan
+-- @no-result
+EXPLAIN
+SELECT
+  start_station_id,
+  count(*) AS rentals
+FROM rentals
+GROUP BY start_station_id
+HAVING start_station_id = 1;
+
+-- @no-result
+EXPLAIN
+SELECT
+  start_station_id,
+  count(*) AS rentals
+FROM rentals
+WHERE start_station_id = 1
+GROUP BY start_station_id;

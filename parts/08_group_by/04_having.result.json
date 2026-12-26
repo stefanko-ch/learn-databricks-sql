@@ -1,6 +1,6 @@
 {
  "file": "04_having.sql",
- "ran_on": "2026-12-25",
+ "ran_on": "2026-12-26",
  "statements": [
   {
    "sql": "USE sql_playground.velo",
@@ -296,6 +296,12 @@
      " Anna.Meier@Example.com "
     ]
    ]
+  },
+  {
+   "sql": "EXPLAIN\nSELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nGROUP BY start_station_id\nHAVING start_station_id = 1"
+  },
+  {
+   "sql": "EXPLAIN\nSELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nWHERE start_station_id = 1\nGROUP BY start_station_id"
   }
  ]
 }

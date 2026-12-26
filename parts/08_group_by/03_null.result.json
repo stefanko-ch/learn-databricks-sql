@@ -1,6 +1,6 @@
 {
  "file": "03_null.sql",
- "ran_on": "2026-12-25",
+ "ran_on": "2026-12-26",
  "statements": [
   {
    "sql": "USE sql_playground.velo",
@@ -131,7 +131,7 @@
    ]
   },
   {
-   "sql": "SELECT\n  count(*) AS rentals,\n  sum(price_chf) AS revenue\nFROM rentals\nWHERE started_at < DATE '2020-01-01'",
+   "sql": "SELECT\n  count(*) AS rentals,\n  sum(price_chf) AS revenue\nFROM rentals\nWHERE started_at < timestamp '2020-01-01 00:00:00'",
    "columns": [
     {
      "name": "rentals",
@@ -150,7 +150,7 @@
    ]
   },
   {
-   "sql": "SELECT\n  payment_method,\n  count(*) AS rentals,\n  sum(price_chf) AS revenue\nFROM rentals\nWHERE started_at < DATE '2020-01-01'\nGROUP BY payment_method",
+   "sql": "SELECT\n  payment_method,\n  count(*) AS rentals,\n  sum(price_chf) AS revenue\nFROM rentals\nWHERE started_at < timestamp '2020-01-01 00:00:00'\nGROUP BY payment_method",
    "columns": [
     {
      "name": "payment_method",

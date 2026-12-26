@@ -36,14 +36,14 @@ SELECT
   count(*) AS rentals,
   sum(price_chf) AS revenue
 FROM rentals
-WHERE started_at < DATE '2020-01-01';
+WHERE started_at < timestamp '2020-01-01 00:00:00';
 
 SELECT
   payment_method,
   count(*) AS rentals,
   sum(price_chf) AS revenue
 FROM rentals
-WHERE started_at < DATE '2020-01-01'
+WHERE started_at < timestamp '2020-01-01 00:00:00'
 GROUP BY payment_method;
 
 -- a group that doesn't show up
