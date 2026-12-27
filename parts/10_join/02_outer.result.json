@@ -1,0 +1,263 @@
+{
+ "file": "02_outer.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  s.name,\n  count(r.rental_id) AS rentals\nFROM stations AS s\nLEFT JOIN rentals AS r\n  ON s.station_id = r.start_station_id\nGROUP BY s.name\nORDER BY rentals DESC",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     10
+    ],
+    [
+     "Allmend",
+     6
+    ],
+    [
+     "Schwanenplatz",
+     5
+    ],
+    [
+     "Verkehrshaus",
+     5
+    ],
+    [
+     "Kantonsspital",
+     4
+    ],
+    [
+     "Littau",
+     0
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  s.name,\n  count(*) AS rentals\nFROM stations AS s\nLEFT JOIN rentals AS r\n  ON s.station_id = r.start_station_id\nGROUP BY s.name\nORDER BY\n  rentals DESC,\n  s.name",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     10
+    ],
+    [
+     "Allmend",
+     6
+    ],
+    [
+     "Schwanenplatz",
+     5
+    ],
+    [
+     "Verkehrshaus",
+     5
+    ],
+    [
+     "Kantonsspital",
+     4
+    ],
+    [
+     "Littau",
+     1
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  s.name,\n  b.bike_id\nFROM stations AS s\nLEFT JOIN bikes AS b\n  ON s.station_id = b.home_station_id\nWHERE b.bike_type = 'e-bike'\nORDER BY\n  s.station_id,\n  b.bike_id",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "bike_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     7
+    ],
+    [
+     "Verkehrshaus",
+     6
+    ],
+    [
+     "Verkehrshaus",
+     8
+    ],
+    [
+     "Verkehrshaus",
+     12
+    ],
+    [
+     "Kantonsspital",
+     9
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  s.name,\n  b.bike_id\nFROM stations AS s\nLEFT JOIN bikes AS b\n  ON s.station_id = b.home_station_id\n  AND b.bike_type = 'e-bike'\nORDER BY\n  s.station_id,\n  b.bike_id",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "bike_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     7
+    ],
+    [
+     "Schwanenplatz",
+     null
+    ],
+    [
+     "Verkehrshaus",
+     6
+    ],
+    [
+     "Verkehrshaus",
+     8
+    ],
+    [
+     "Verkehrshaus",
+     12
+    ],
+    [
+     "Allmend",
+     null
+    ],
+    [
+     "Kantonsspital",
+     9
+    ],
+    [
+     "Littau",
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  s.name,\n  s.opened_on,\n  b.bike_id\nFROM stations AS s\nLEFT JOIN bikes AS b\n  ON s.station_id = b.home_station_id\n  AND s.opened_on >= DATE'2024-01-01'\nORDER BY\n  s.station_id,\n  b.bike_id",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    },
+    {
+     "name": "bike_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     "2022-05-01",
+     null
+    ],
+    [
+     "Schwanenplatz",
+     "2022-05-01",
+     null
+    ],
+    [
+     "Verkehrshaus",
+     "2023-04-01",
+     null
+    ],
+    [
+     "Allmend",
+     "2023-04-01",
+     null
+    ],
+    [
+     "Kantonsspital",
+     "2024-06-15",
+     9
+    ],
+    [
+     "Littau",
+     "2026-04-15",
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.last_name\nFROM customers AS c\nLEFT JOIN rentals AS r\n  ON c.customer_id = r.customer_id\nWHERE r.rental_id IS NULL",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     10,
+     "Baumann"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  r.rental_id,\n  r.customer_id\nFROM rentals AS r\nLEFT JOIN customers AS c\n  ON r.customer_id = c.customer_id\nWHERE c.customer_id IS NULL",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     16,
+     99
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 877 538" width="877" height="538" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<rect width="877" height="538" fill="#ffffff"/>
+<text x="40" y="48" font-size="20" font-weight="700" fill="#1b1f23">home_station_id = station_id</text>
+<text x="40" y="78" font-size="12" fill="#8a939c" font-family="-apple-system, Helvetica, Arial, sans-serif">bikes: number 11 has no station</text>
+<text x="592" y="168" font-size="12" fill="#8a939c" font-family="-apple-system, Helvetica, Arial, sans-serif">stations: Littau has no bike</text>
+<rect x="40" y="92" width="322" height="46" fill="#eef1f4"/>
+<rect x="40" y="438" width="322" height="30" fill="#fde8d8"/>
+<text x="112" y="111" text-anchor="end" font-weight="700" fill="#1b1f23">bike_id</text>
+<text x="112" y="129" text-anchor="end" font-size="11" fill="#8a939c">int</text>
+<text x="112" y="158" text-anchor="end" fill="#1b1f23">1</text>
+<text x="112" y="188" text-anchor="end" fill="#1b1f23">2</text>
+<text x="112" y="218" text-anchor="end" fill="#1b1f23">3</text>
+<text x="112" y="248" text-anchor="end" fill="#1b1f23">4</text>
+<text x="112" y="278" text-anchor="end" fill="#1b1f23">5</text>
+<text x="112" y="308" text-anchor="end" fill="#1b1f23">6</text>
+<text x="112" y="338" text-anchor="end" fill="#1b1f23">7</text>
+<text x="112" y="368" text-anchor="end" fill="#1b1f23">8</text>
+<text x="112" y="398" text-anchor="end" fill="#1b1f23">9</text>
+<text x="112" y="428" text-anchor="end" fill="#1b1f23">10</text>
+<text x="112" y="458" text-anchor="end" fill="#b4571c">11</text>
+<text x="112" y="488" text-anchor="end" fill="#1b1f23">12</text>
+<text x="138" y="111" text-anchor="start" font-weight="700" fill="#1b1f23">model</text>
+<text x="138" y="129" text-anchor="start" font-size="11" fill="#8a939c">string</text>
+<text x="138" y="158" text-anchor="start" fill="#1b1f23">Tour 3</text>
+<text x="138" y="188" text-anchor="start" fill="#1b1f23">Tour 3</text>
+<text x="138" y="218" text-anchor="start" fill="#1b1f23">Tour 3</text>
+<text x="138" y="248" text-anchor="start" fill="#1b1f23">Urban S</text>
+<text x="138" y="278" text-anchor="start" fill="#1b1f23">Urban S</text>
+<text x="138" y="308" text-anchor="start" fill="#1b1f23">Volt E1</text>
+<text x="138" y="338" text-anchor="start" fill="#1b1f23">Volt E1</text>
+<text x="138" y="368" text-anchor="start" fill="#1b1f23">Volt E2</text>
+<text x="138" y="398" text-anchor="start" fill="#1b1f23">Volt E2</text>
+<text x="138" y="428" text-anchor="start" fill="#1b1f23">Cargo L</text>
+<text x="138" y="458" text-anchor="start" fill="#b4571c">Cargo L</text>
+<text x="138" y="488" text-anchor="start" fill="#1b1f23">Volt E2</text>
+<text x="349" y="111" text-anchor="end" font-weight="700" fill="#1b1f23">home_station_id</text>
+<text x="349" y="129" text-anchor="end" font-size="11" fill="#8a939c">int</text>
+<text x="349" y="158" text-anchor="end" fill="#1b1f23">1</text>
+<text x="349" y="188" text-anchor="end" fill="#1b1f23">2</text>
+<text x="349" y="218" text-anchor="end" fill="#1b1f23">1</text>
+<text x="349" y="248" text-anchor="end" fill="#1b1f23">4</text>
+<text x="349" y="278" text-anchor="end" fill="#1b1f23">2</text>
+<text x="349" y="308" text-anchor="end" fill="#1b1f23">3</text>
+<text x="349" y="338" text-anchor="end" fill="#1b1f23">1</text>
+<text x="349" y="368" text-anchor="end" fill="#1b1f23">3</text>
+<text x="349" y="398" text-anchor="end" fill="#1b1f23">5</text>
+<text x="349" y="428" text-anchor="end" fill="#1b1f23">4</text>
+<text x="349" y="458" text-anchor="end" fill="#8a939c" font-style="italic">NULL</text>
+<text x="349" y="488" text-anchor="end" fill="#1b1f23">3</text>
+<line x1="40" x2="362" y1="138" y2="138" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="168" y2="168" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="198" y2="198" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="228" y2="228" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="258" y2="258" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="288" y2="288" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="318" y2="318" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="348" y2="348" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="378" y2="378" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="408" y2="408" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="438" y2="438" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="468" y2="468" stroke="#d9dee3"/>
+<line x1="40" x2="362" y1="498" y2="498" stroke="#d9dee3"/>
+<rect x="591.6" y="182" width="245" height="46" fill="#eef1f4"/>
+<rect x="591.6" y="378" width="245" height="30" fill="#fde8d8"/>
+<text x="689" y="201" text-anchor="end" font-weight="700" fill="#1b1f23">station_id</text>
+<text x="689" y="219" text-anchor="end" font-size="11" fill="#8a939c">int</text>
+<text x="689" y="248" text-anchor="end" fill="#1b1f23">1</text>
+<text x="689" y="278" text-anchor="end" fill="#1b1f23">2</text>
+<text x="689" y="308" text-anchor="end" fill="#1b1f23">3</text>
+<text x="689" y="338" text-anchor="end" fill="#1b1f23">4</text>
+<text x="689" y="368" text-anchor="end" fill="#1b1f23">5</text>
+<text x="689" y="398" text-anchor="end" fill="#b4571c">6</text>
+<text x="715" y="201" text-anchor="start" font-weight="700" fill="#1b1f23">name</text>
+<text x="715" y="219" text-anchor="start" font-size="11" fill="#8a939c">string</text>
+<text x="715" y="248" text-anchor="start" fill="#1b1f23">Bahnhof</text>
+<text x="715" y="278" text-anchor="start" fill="#1b1f23">Schwanenplatz</text>
+<text x="715" y="308" text-anchor="start" fill="#1b1f23">Verkehrshaus</text>
+<text x="715" y="338" text-anchor="start" fill="#1b1f23">Allmend</text>
+<text x="715" y="368" text-anchor="start" fill="#1b1f23">Kantonsspital</text>
+<text x="715" y="398" text-anchor="start" fill="#b4571c">Littau</text>
+<line x1="591.6" x2="837" y1="228" y2="228" stroke="#d9dee3"/>
+<line x1="591.6" x2="837" y1="258" y2="258" stroke="#d9dee3"/>
+<line x1="591.6" x2="837" y1="288" y2="288" stroke="#d9dee3"/>
+<line x1="591.6" x2="837" y1="318" y2="318" stroke="#d9dee3"/>
+<line x1="591.6" x2="837" y1="348" y2="348" stroke="#d9dee3"/>
+<line x1="591.6" x2="837" y1="378" y2="378" stroke="#d9dee3"/>
+<line x1="591.6" x2="837" y1="408" y2="408" stroke="#d9dee3"/>
+<path d="M368 153.0 C458 153.0 496 243.0 586 243.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="153.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="243.0" r="3.5" fill="#2f6fab"/><path d="M368 183.0 C458 183.0 496 273.0 586 273.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="183.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="273.0" r="3.5" fill="#2f6fab"/><path d="M368 213.0 C458 213.0 496 243.0 586 243.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="213.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="243.0" r="3.5" fill="#2f6fab"/><path d="M368 243.0 C458 243.0 496 333.0 586 333.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="243.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="333.0" r="3.5" fill="#2f6fab"/><path d="M368 273.0 C458 273.0 496 273.0 586 273.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="273.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="273.0" r="3.5" fill="#2f6fab"/><path d="M368 303.0 C458 303.0 496 303.0 586 303.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="303.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="303.0" r="3.5" fill="#2f6fab"/><path d="M368 333.0 C458 333.0 496 243.0 586 243.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="333.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="243.0" r="3.5" fill="#2f6fab"/><path d="M368 363.0 C458 363.0 496 303.0 586 303.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="363.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="303.0" r="3.5" fill="#2f6fab"/><path d="M368 393.0 C458 393.0 496 363.0 586 363.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="393.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="363.0" r="3.5" fill="#2f6fab"/><path d="M368 423.0 C458 423.0 496 333.0 586 333.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="423.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="333.0" r="3.5" fill="#2f6fab"/><path d="M368 483.0 C458 483.0 496 303.0 586 303.0" fill="none" stroke="#2f6fab" stroke-width="2"/><circle cx="368" cy="483.0" r="3.5" fill="#2f6fab"/><circle cx="586" cy="303.0" r="3.5" fill="#2f6fab"/>
+</svg>
