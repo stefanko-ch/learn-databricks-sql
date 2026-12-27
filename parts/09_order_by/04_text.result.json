@@ -1,0 +1,114 @@
+{
+ "file": "04_text.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT DISTINCT city\nFROM customers\nORDER BY city",
+   "columns": [
+    {
+     "name": "city",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Emmen"
+    ],
+    [
+     "Kriens"
+    ],
+    [
+     "Küssnacht"
+    ],
+    [
+     "LUZERN"
+    ],
+    [
+     "Luzern"
+    ],
+    [
+     "luzern"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT lake\nFROM VALUES\n  ('Zugersee'),\n  ('Ägerisee'),\n  ('sempachersee'),\n  ('Vierwaldstättersee') AS t(lake)\nORDER BY lake",
+   "columns": [
+    {
+     "name": "lake",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Vierwaldstättersee"
+    ],
+    [
+     "Zugersee"
+    ],
+    [
+     "sempachersee"
+    ],
+    [
+     "Ägerisee"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT lake\nFROM VALUES\n  ('Zugersee'),\n  ('Ägerisee'),\n  ('sempachersee'),\n  ('Vierwaldstättersee') AS t(lake)\nORDER BY lower(lake)",
+   "columns": [
+    {
+     "name": "lake",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "sempachersee"
+    ],
+    [
+     "Vierwaldstättersee"
+    ],
+    [
+     "Zugersee"
+    ],
+    [
+     "Ägerisee"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT lake\nFROM VALUES\n  ('Zugersee'),\n  ('Ägerisee'),\n  ('sempachersee'),\n  ('Vierwaldstättersee') AS t(lake)\nORDER BY lake COLLATE DE",
+   "columns": [
+    {
+     "name": "lake",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Ägerisee"
+    ],
+    [
+     "sempachersee"
+    ],
+    [
+     "Vierwaldstättersee"
+    ],
+    [
+     "Zugersee"
+    ]
+   ]
+  }
+ ]
+}

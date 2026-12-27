@@ -1,0 +1,395 @@
+{
+ "file": "05_limit.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  purchase_price\nFROM bikes\nORDER BY purchase_price DESC\nLIMIT 4",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     11,
+     "5600.00"
+    ],
+    [
+     10,
+     "5600.00"
+    ],
+    [
+     12,
+     "3990.00"
+    ],
+    [
+     9,
+     "3890.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  purchase_price\nFROM bikes\nWHERE purchase_price = 3890\nORDER BY bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     8,
+     "3890.00"
+    ],
+    [
+     9,
+     "3890.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  purchase_price\nFROM bikes\nORDER BY\n  purchase_price DESC,\n  bike_id\nLIMIT 4",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     10,
+     "5600.00"
+    ],
+    [
+     11,
+     "5600.00"
+    ],
+    [
+     12,
+     "3990.00"
+    ],
+    [
+     8,
+     "3890.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  purchase_price\nFROM bikes\nWHERE purchase_price >= (\n  SELECT purchase_price\n  FROM bikes\n  ORDER BY purchase_price DESC\n  LIMIT 1 OFFSET 3\n)\nORDER BY\n  purchase_price DESC,\n  bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     10,
+     "5600.00"
+    ],
+    [
+     11,
+     "5600.00"
+    ],
+    [
+     12,
+     "3990.00"
+    ],
+    [
+     8,
+     "3890.00"
+    ],
+    [
+     9,
+     "3890.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  purchase_price\nFROM bikes\nORDER BY purchase_price DESC\nLIMIT 4 OFFSET 4",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     9,
+     "3890.00"
+    ],
+    [
+     6,
+     "3400.00"
+    ],
+    [
+     7,
+     "3250.00"
+    ],
+    [
+     5,
+     "1150.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  purchase_price\nFROM bikes\nORDER BY purchase_price DESC\nLIMIT 4 OFFSET 8",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     4,
+     "1120.00"
+    ],
+    [
+     3,
+     "940.00"
+    ],
+    [
+     1,
+     "890.00"
+    ],
+    [
+     2,
+     "890.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  purchase_price\nFROM bikes\nORDER BY\n  purchase_price DESC,\n  bike_id\nLIMIT 4 OFFSET 4",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     9,
+     "3890.00"
+    ],
+    [
+     6,
+     "3400.00"
+    ],
+    [
+     7,
+     "3250.00"
+    ],
+    [
+     5,
+     "1150.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  purchase_price\nFROM bikes\nWHERE purchase_price < 3890\n  OR (purchase_price = 3890 AND bike_id > 8)\nORDER BY\n  purchase_price DESC,\n  bike_id\nLIMIT 4",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     9,
+     "3890.00"
+    ],
+    [
+     6,
+     "3400.00"
+    ],
+    [
+     7,
+     "3250.00"
+    ],
+    [
+     5,
+     "1150.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nORDER BY name\nOFFSET 4",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Schwanenplatz"
+    ],
+    [
+     "Verkehrshaus"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nORDER BY name\nLIMIT 2 OFFSET 10",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT *\nFROM stations\nLIMIT 0",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "postal_code",
+     "type": "int"
+    },
+    {
+     "name": "latitude",
+     "type": "double"
+    },
+    {
+     "name": "longitude",
+     "type": "double"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    },
+    {
+     "name": "opened_on",
+     "type": "date"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nORDER BY name\nLIMIT ALL",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Allmend"
+    ],
+    [
+     "Bahnhof"
+    ],
+    [
+     "Kantonsspital"
+    ],
+    [
+     "Littau"
+    ],
+    [
+     "Schwanenplatz"
+    ],
+    [
+     "Verkehrshaus"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nORDER BY name\nLIMIT 1 + 1",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Allmend"
+    ],
+    [
+     "Bahnhof"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nORDER BY name\nLIMIT (SELECT 2)",
+   "error": {
+    "class": "INVALID_LIMIT_LIKE_EXPRESSION.IS_UNFOLDABLE",
+    "message": "[INVALID_LIMIT_LIKE_EXPRESSION.IS_UNFOLDABLE] The limit like expression \"scalarsubquery()\" is invalid. The limit expression must evaluate to a constant value. SQLSTATE: 42K0E; line 4 pos 6"
+   }
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nORDER BY name\nLIMIT -1",
+   "error": {
+    "class": "INVALID_LIMIT_LIKE_EXPRESSION.IS_NEGATIVE",
+    "message": "[INVALID_LIMIT_LIKE_EXPRESSION.IS_NEGATIVE] The limit like expression \"-1\" is invalid. The limit expression must be equal to or greater than 0, but got -1. SQLSTATE: 42K0E; line 4 pos 6"
+   }
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nLIMIT 2\nORDER BY name",
+   "error": {
+    "class": "PARSE_SYNTAX_ERROR",
+    "message": "[PARSE_SYNTAX_ERROR] Syntax error at or near 'ORDER'. SQLSTATE: 42601 (line 4, pos 0)"
+   }
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nORDER BY name\nOFFSET 2\nLIMIT 2",
+   "error": {
+    "class": "PARSE_SYNTAX_ERROR",
+    "message": "[PARSE_SYNTAX_ERROR] Syntax error at or near 'LIMIT'. SQLSTATE: 42601 (line 5, pos 0)"
+   }
+  }
+ ]
+}

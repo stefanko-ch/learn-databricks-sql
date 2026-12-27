@@ -1,0 +1,270 @@
+{
+ "file": "03_names.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  date_format(purchased_on, 'dd.MM.yyyy') AS purchased_on\nFROM bikes\nORDER BY\n  purchased_on,\n  bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchased_on",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     3,
+     "01.03.2024"
+    ],
+    [
+     4,
+     "01.03.2024"
+    ],
+    [
+     7,
+     "03.06.2022"
+    ],
+    [
+     10,
+     "09.09.2024"
+    ],
+    [
+     11,
+     "09.09.2024"
+    ],
+    [
+     1,
+     "12.04.2023"
+    ],
+    [
+     2,
+     "12.04.2023"
+    ],
+    [
+     5,
+     "17.02.2025"
+    ],
+    [
+     8,
+     "17.02.2025"
+    ],
+    [
+     9,
+     "17.02.2025"
+    ],
+    [
+     6,
+     "20.05.2024"
+    ],
+    [
+     12,
+     "30.03.2026"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  date_format(purchased_on, 'dd.MM.yyyy') AS purchased_on\nFROM bikes\nORDER BY\n  bikes.purchased_on,\n  bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchased_on",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     7,
+     "03.06.2022"
+    ],
+    [
+     1,
+     "12.04.2023"
+    ],
+    [
+     2,
+     "12.04.2023"
+    ],
+    [
+     3,
+     "01.03.2024"
+    ],
+    [
+     4,
+     "01.03.2024"
+    ],
+    [
+     6,
+     "20.05.2024"
+    ],
+    [
+     10,
+     "09.09.2024"
+    ],
+    [
+     11,
+     "09.09.2024"
+    ],
+    [
+     5,
+     "17.02.2025"
+    ],
+    [
+     8,
+     "17.02.2025"
+    ],
+    [
+     9,
+     "17.02.2025"
+    ],
+    [
+     12,
+     "30.03.2026"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT cast(bike_id AS STRING) AS bike\nFROM bikes\nORDER BY bike",
+   "columns": [
+    {
+     "name": "bike",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "1"
+    ],
+    [
+     "10"
+    ],
+    [
+     "11"
+    ],
+    [
+     "12"
+    ],
+    [
+     "2"
+    ],
+    [
+     "3"
+    ],
+    [
+     "4"
+    ],
+    [
+     "5"
+    ],
+    [
+     "6"
+    ],
+    [
+     "7"
+    ],
+    [
+     "8"
+    ],
+    [
+     "9"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  name,\n  capacity\nFROM stations\nORDER BY 'capacity' DESC",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ],
+    [
+     "Schwanenplatz",
+     16
+    ],
+    [
+     "Verkehrshaus",
+     20
+    ],
+    [
+     "Allmend",
+     12
+    ],
+    [
+     "Kantonsspital",
+     10
+    ],
+    [
+     "Littau",
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "EXPLAIN\nSELECT\n  name,\n  capacity\nFROM stations\nORDER BY 'capacity' DESC"
+  },
+  {
+   "sql": "SELECT\n  name,\n  capacity\nFROM stations\nORDER BY `capacity` DESC",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ],
+    [
+     "Verkehrshaus",
+     20
+    ],
+    [
+     "Schwanenplatz",
+     16
+    ],
+    [
+     "Allmend",
+     12
+    ],
+    [
+     "Kantonsspital",
+     10
+    ],
+    [
+     "Littau",
+     null
+    ]
+   ]
+  }
+ ]
+}
