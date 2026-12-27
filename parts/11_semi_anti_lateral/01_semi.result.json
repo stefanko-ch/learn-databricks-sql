@@ -1,0 +1,277 @@
+{
+ "file": "01_semi.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  count(*) AS rows,\n  count(DISTINCT c.customer_id) AS customers\nFROM customers AS c\nJOIN rentals AS r\n  ON c.customer_id = r.customer_id",
+   "columns": [
+    {
+     "name": "rows",
+     "type": "bigint"
+    },
+    {
+     "name": "customers",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     29,
+     9
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.last_name\nFROM customers AS c\nLEFT SEMI JOIN rentals AS r\n  ON c.customer_id = r.customer_id\nORDER BY c.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Keller"
+    ],
+    [
+     2,
+     "Schmid"
+    ],
+    [
+     3,
+     "Weber"
+    ],
+    [
+     4,
+     "Meier"
+    ],
+    [
+     5,
+     "Fischer"
+    ],
+    [
+     6,
+     "Müller"
+    ],
+    [
+     7,
+     "Brunner"
+    ],
+    [
+     8,
+     "Stadtkurier GmbH"
+    ],
+    [
+     9,
+     "MEIER"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.last_name\nFROM customers AS c\nWHERE EXISTS (\n  SELECT 1\n  FROM rentals AS r\n  WHERE r.customer_id = c.customer_id\n)\nORDER BY c.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Keller"
+    ],
+    [
+     2,
+     "Schmid"
+    ],
+    [
+     3,
+     "Weber"
+    ],
+    [
+     4,
+     "Meier"
+    ],
+    [
+     5,
+     "Fischer"
+    ],
+    [
+     6,
+     "Müller"
+    ],
+    [
+     7,
+     "Brunner"
+    ],
+    [
+     8,
+     "Stadtkurier GmbH"
+    ],
+    [
+     9,
+     "MEIER"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  customer_id,\n  last_name\nFROM customers\nWHERE customer_id IN (\n  SELECT customer_id\n  FROM rentals\n)\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Keller"
+    ],
+    [
+     2,
+     "Schmid"
+    ],
+    [
+     3,
+     "Weber"
+    ],
+    [
+     4,
+     "Meier"
+    ],
+    [
+     5,
+     "Fischer"
+    ],
+    [
+     6,
+     "Müller"
+    ],
+    [
+     7,
+     "Brunner"
+    ],
+    [
+     8,
+     "Stadtkurier GmbH"
+    ],
+    [
+     9,
+     "MEIER"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  c.last_name,\n  r.price_chf\nFROM customers AS c\nLEFT SEMI JOIN rentals AS r\n  ON c.customer_id = r.customer_id",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITH_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `r`.`price_chf` cannot be resolved. Did you mean one of the following? [`c`.`city`, `c`.`email`, `c`.`plan`, `c`.`first_name`, `c`.`last_name`]. SQLSTATE: 42703; line 3 pos 2"
+   }
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.last_name\nFROM customers AS c\nLEFT SEMI JOIN rentals AS r\n  ON c.customer_id = r.customer_id\n  AND r.price_chf > 10\nORDER BY c.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     3,
+     "Weber"
+    ],
+    [
+     5,
+     "Fischer"
+    ],
+    [
+     7,
+     "Brunner"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  customer_id,\n  last_name\nFROM customers\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Keller"
+    ],
+    [
+     2,
+     "Schmid"
+    ],
+    [
+     3,
+     "Weber"
+    ],
+    [
+     4,
+     "Meier"
+    ],
+    [
+     5,
+     "Fischer"
+    ],
+    [
+     6,
+     "Müller"
+    ],
+    [
+     7,
+     "Brunner"
+    ],
+    [
+     8,
+     "Stadtkurier GmbH"
+    ],
+    [
+     9,
+     "MEIER"
+    ],
+    [
+     10,
+     "Baumann"
+    ]
+   ]
+  }
+ ]
+}
