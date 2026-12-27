@@ -1,0 +1,282 @@
+{
+ "file": "01_basics.sql",
+ "ran_on": "2026-12-24",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT rental_id, distance_km, price_chf\nFROM rentals\nWHERE price_chf > 10",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "distance_km",
+     "type": "decimal"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     4,
+     "7.8",
+     "18.00"
+    ],
+    [
+     11,
+     "11.3",
+     "18.00"
+    ],
+    [
+     19,
+     "14.2",
+     "24.50"
+    ],
+    [
+     22,
+     "12.4",
+     "12.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name, capacity\nFROM stations\nWHERE capacity = 24",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Bahnhof",
+     24
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name, capacity\nFROM stations\nWHERE capacity <> 24",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Schwanenplatz",
+     16
+    ],
+    [
+     "Verkehrshaus",
+     20
+    ],
+    [
+     "Allmend",
+     12
+    ],
+    [
+     "Kantonsspital",
+     10
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name, capacity\nFROM stations\nWHERE capacity != 24",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Schwanenplatz",
+     16
+    ],
+    [
+     "Verkehrshaus",
+     20
+    ],
+    [
+     "Allmend",
+     12
+    ],
+    [
+     "Kantonsspital",
+     10
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name, capacity\nFROM stations\nWHERE capacity < 20",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Schwanenplatz",
+     16
+    ],
+    [
+     "Allmend",
+     12
+    ],
+    [
+     "Kantonsspital",
+     10
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name, capacity\nFROM stations\nWHERE capacity >= 20\nORDER BY capacity",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "Verkehrshaus",
+     20
+    ],
+    [
+     "Bahnhof",
+     24
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT name\nFROM stations\nWHERE name > 'K'\nORDER BY name",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Kantonsspital"
+    ],
+    [
+     "Littau"
+    ],
+    [
+     "Schwanenplatz"
+    ],
+    [
+     "Verkehrshaus"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id, started_at\nFROM rentals\nWHERE started_at >= DATE '2026-03-25'\nORDER BY started_at\nLIMIT 3",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "started_at",
+     "type": "timestamp"
+    }
+   ],
+   "rows": [
+    [
+     9,
+     "2026-03-25 07:02:00"
+    ],
+    [
+     10,
+     "2026-03-25 07:30:00"
+    ],
+    [
+     11,
+     "2026-03-25 09:10:00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id\nFROM rentals\nWHERE distance_km > 10",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     11
+    ],
+    [
+     19
+    ],
+    [
+     22
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  rental_id,\n  price_chf * 1.077 AS price_incl_vat\nFROM rentals\nWHERE price_incl_vat > 20",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITH_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `price_incl_vat` cannot be resolved. Did you mean one of the following? [`price_chf`, `bike_id`, `distance_km`, `rental_id`, `ended_at`]. SQLSTATE: 42703; line 5 pos 6"
+   }
+  },
+  {
+   "sql": "SELECT\n  rental_id,\n  price_chf * 1.077 AS price_incl_vat\nFROM rentals\nWHERE price_chf * 1.077 > 20",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "price_incl_vat",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     19,
+     "26.38650"
+    ]
+   ]
+  }
+ ]
+}

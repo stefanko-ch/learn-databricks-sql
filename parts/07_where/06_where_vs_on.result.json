@@ -1,0 +1,397 @@
+{
+ "file": "06_where_vs_on.sql",
+ "ran_on": "2026-12-24",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT c.customer_id, r.rental_id, r.payment_method\nFROM customers c\nLEFT JOIN rentals r\n  ON r.customer_id = c.customer_id\nWHERE r.payment_method = 'card'\nORDER BY c.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     "card"
+    ],
+    [
+     1,
+     6,
+     "card"
+    ],
+    [
+     1,
+     14,
+     "card"
+    ],
+    [
+     1,
+     26,
+     "card"
+    ],
+    [
+     3,
+     3,
+     "card"
+    ],
+    [
+     3,
+     13,
+     "card"
+    ],
+    [
+     3,
+     22,
+     "card"
+    ],
+    [
+     4,
+     5,
+     "card"
+    ],
+    [
+     4,
+     18,
+     "card"
+    ],
+    [
+     7,
+     8,
+     "card"
+    ],
+    [
+     7,
+     19,
+     "card"
+    ],
+    [
+     7,
+     29,
+     "card"
+    ],
+    [
+     9,
+     12,
+     "card"
+    ],
+    [
+     9,
+     24,
+     "card"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT c.customer_id, r.rental_id, r.payment_method\nFROM customers c\nLEFT JOIN rentals r\n  ON r.customer_id = c.customer_id\n  AND r.payment_method = 'card'\nORDER BY c.customer_id, r.rental_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     "card"
+    ],
+    [
+     1,
+     6,
+     "card"
+    ],
+    [
+     1,
+     14,
+     "card"
+    ],
+    [
+     1,
+     26,
+     "card"
+    ],
+    [
+     2,
+     null,
+     null
+    ],
+    [
+     3,
+     3,
+     "card"
+    ],
+    [
+     3,
+     13,
+     "card"
+    ],
+    [
+     3,
+     22,
+     "card"
+    ],
+    [
+     4,
+     5,
+     "card"
+    ],
+    [
+     4,
+     18,
+     "card"
+    ],
+    [
+     5,
+     null,
+     null
+    ],
+    [
+     6,
+     null,
+     null
+    ],
+    [
+     7,
+     8,
+     "card"
+    ],
+    [
+     7,
+     19,
+     "card"
+    ],
+    [
+     7,
+     29,
+     "card"
+    ],
+    [
+     8,
+     null,
+     null
+    ],
+    [
+     9,
+     12,
+     "card"
+    ],
+    [
+     9,
+     24,
+     "card"
+    ],
+    [
+     10,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT c.customer_id, r.rental_id, r.payment_method\nFROM customers c\nINNER JOIN rentals r\n  ON r.customer_id = c.customer_id\nWHERE r.payment_method = 'card'\nORDER BY c.customer_id, r.rental_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     "card"
+    ],
+    [
+     1,
+     6,
+     "card"
+    ],
+    [
+     1,
+     14,
+     "card"
+    ],
+    [
+     1,
+     26,
+     "card"
+    ],
+    [
+     3,
+     3,
+     "card"
+    ],
+    [
+     3,
+     13,
+     "card"
+    ],
+    [
+     3,
+     22,
+     "card"
+    ],
+    [
+     4,
+     5,
+     "card"
+    ],
+    [
+     4,
+     18,
+     "card"
+    ],
+    [
+     7,
+     8,
+     "card"
+    ],
+    [
+     7,
+     19,
+     "card"
+    ],
+    [
+     7,
+     29,
+     "card"
+    ],
+    [
+     9,
+     12,
+     "card"
+    ],
+    [
+     9,
+     24,
+     "card"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT c.customer_id, c.plan, r.rental_id\nFROM customers c\nLEFT JOIN rentals r\n  ON r.customer_id = c.customer_id\nWHERE c.plan = 'plus'\nORDER BY c.customer_id, r.rental_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "plan",
+     "type": "string"
+    },
+    {
+     "name": "rental_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "plus",
+     1
+    ],
+    [
+     1,
+     "plus",
+     6
+    ],
+    [
+     1,
+     "plus",
+     14
+    ],
+    [
+     1,
+     "plus",
+     21
+    ],
+    [
+     1,
+     "plus",
+     26
+    ],
+    [
+     2,
+     "plus",
+     2
+    ],
+    [
+     2,
+     "plus",
+     9
+    ],
+    [
+     2,
+     "plus",
+     17
+    ],
+    [
+     2,
+     "plus",
+     25
+    ],
+    [
+     6,
+     "plus",
+     7
+    ],
+    [
+     6,
+     "plus",
+     15
+    ],
+    [
+     6,
+     "plus",
+     23
+    ],
+    [
+     9,
+     "plus",
+     12
+    ],
+    [
+     9,
+     "plus",
+     24
+    ]
+   ]
+  }
+ ]
+}

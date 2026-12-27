@@ -1,0 +1,307 @@
+{
+ "file": "04_having.sql",
+ "ran_on": "2026-12-26",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nWHERE count(*) >= 5\nGROUP BY start_station_id",
+   "error": {
+    "class": "INVALID_WHERE_CONDITION",
+    "message": "[INVALID_WHERE_CONDITION] The WHERE condition \"(count(1) >= 5)\" contains invalid expressions: count(1).\nRewrite the query to avoid window functions, aggregate functions, and generator functions in the WHERE clause. SQLSTATE: 42903; line 1 pos 0"
+   }
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nGROUP BY start_station_id\nHAVING count(*) >= 5\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nGROUP BY start_station_id\nHAVING rentals >= 5\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT start_station_id\nFROM rentals\nGROUP BY start_station_id\nHAVING max(price_chf) > 15\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     2
+    ],
+    [
+     4
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals,\n  round(avg(price_chf), 2) AS avg_price\nFROM rentals\nWHERE price_chf > 5\nGROUP BY start_station_id\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "avg_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     2,
+     3,
+     "13.00"
+    ],
+    [
+     3,
+     1,
+     "5.50"
+    ],
+    [
+     4,
+     4,
+     "12.63"
+    ],
+    [
+     5,
+     1,
+     "12.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals,\n  round(avg(price_chf), 2) AS avg_price\nFROM rentals\nGROUP BY start_station_id\nHAVING avg(price_chf) > 5\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "avg_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     2,
+     5,
+     "9.10"
+    ],
+    [
+     4,
+     6,
+     "9.58"
+    ],
+    [
+     5,
+     4,
+     "7.17"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals,\n  round(avg(price_chf), 2) AS avg_price\nFROM rentals\nWHERE payment_method = 'card'\nGROUP BY start_station_id\nHAVING count(*) >= 3\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "avg_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     7,
+     "3.07"
+    ],
+    [
+     2,
+     5,
+     "9.10"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nGROUP BY start_station_id\nHAVING start_station_id = 1",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     10
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nWHERE start_station_id = 1\nGROUP BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     10
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nGROUP BY start_station_id\nHAVING price_chf > 5",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITH_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `price_chf` cannot be resolved. Did you mean one of the following? [`rentals`, `sql_playground`.`velo`.`rentals`.`start_station_id`]. SQLSTATE: 42703; line 6 pos 7"
+   }
+  },
+  {
+   "sql": "SELECT count(*) AS rentals\nFROM rentals\nHAVING count(*) > 100",
+   "columns": [
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  lower(trim(email)) AS address,\n  count(*) AS customers\nFROM customers\nGROUP BY address\nHAVING count(*) > 1",
+   "columns": [
+    {
+     "name": "address",
+     "type": "string"
+    },
+    {
+     "name": "customers",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "anna.meier@example.com",
+     2
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  customer_id,\n  email\nFROM customers\nWHERE lower(trim(email)) = 'anna.meier@example.com'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "email",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     4,
+     "anna.meier@example.com"
+    ],
+    [
+     9,
+     " Anna.Meier@Example.com "
+    ]
+   ]
+  },
+  {
+   "sql": "EXPLAIN\nSELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nGROUP BY start_station_id\nHAVING start_station_id = 1"
+  },
+  {
+   "sql": "EXPLAIN\nSELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nWHERE start_station_id = 1\nGROUP BY start_station_id"
+  }
+ ]
+}

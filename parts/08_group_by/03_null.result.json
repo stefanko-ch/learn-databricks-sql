@@ -1,0 +1,206 @@
+{
+ "file": "03_null.sql",
+ "ran_on": "2026-12-26",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  plan,\n  count(*) AS customers\nFROM customers\nGROUP BY plan\nORDER BY plan",
+   "columns": [
+    {
+     "name": "plan",
+     "type": "string"
+    },
+    {
+     "name": "customers",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     null,
+     1
+    ],
+    [
+     "basic",
+     4
+    ],
+    [
+     "business",
+     1
+    ],
+    [
+     "plus",
+     4
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  count(*) AS all_rows,\n  count(payment_method) AS with_method,\n  count(DISTINCT payment_method) AS methods\nFROM rentals",
+   "columns": [
+    {
+     "name": "all_rows",
+     "type": "bigint"
+    },
+    {
+     "name": "with_method",
+     "type": "bigint"
+    },
+    {
+     "name": "methods",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     30,
+     28,
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  payment_method,\n  count(*) AS all_rows,\n  count(payment_method) AS with_method\nFROM rentals\nGROUP BY payment_method\nORDER BY payment_method",
+   "columns": [
+    {
+     "name": "payment_method",
+     "type": "string"
+    },
+    {
+     "name": "all_rows",
+     "type": "bigint"
+    },
+    {
+     "name": "with_method",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     null,
+     2,
+     0
+    ],
+    [
+     "card",
+     15,
+     15
+    ],
+    [
+     "invoice",
+     3,
+     3
+    ],
+    [
+     "twint",
+     10,
+     10
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  avg(capacity) AS avg_known,\n  sum(capacity) / count(*) AS avg_all,\n  avg(coalesce(capacity, 0)) AS avg_zero\nFROM stations",
+   "columns": [
+    {
+     "name": "avg_known",
+     "type": "double"
+    },
+    {
+     "name": "avg_all",
+     "type": "double"
+    },
+    {
+     "name": "avg_zero",
+     "type": "double"
+    }
+   ],
+   "rows": [
+    [
+     16.4,
+     13.666666666666666,
+     13.666666666666666
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  count(*) AS rentals,\n  sum(price_chf) AS revenue\nFROM rentals\nWHERE started_at < timestamp '2020-01-01 00:00:00'",
+   "columns": [
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  payment_method,\n  count(*) AS rentals,\n  sum(price_chf) AS revenue\nFROM rentals\nWHERE started_at < timestamp '2020-01-01 00:00:00'\nGROUP BY payment_method",
+   "columns": [
+    {
+     "name": "payment_method",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  start_station_id,\n  count(*) AS rentals\nFROM rentals\nGROUP BY start_station_id\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     4
+    ]
+   ]
+  }
+ ]
+}

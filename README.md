@@ -46,7 +46,9 @@ Part 1 of the series shows every table and its odd rows.
 | 3 | [A SQL style, and why this one](https://stefanko-ch.medium.com/learn-databricks-sql-part-3-a-sql-style-and-why-this-one-659cedbd156c) | [`parts/03_style/`](parts/03_style/) |
 | 4 | [The SELECT list: columns, expressions, aliases, DISTINCT](https://stefanko-ch.medium.com/learn-databricks-sql-part-4-the-select-list-columns-expressions-aliases-distinct-c73651a3cd20) | [`parts/04_select_list/`](parts/04_select_list/) |
 | 5 | [The star: *, EXCEPT, structs](https://stefanko-ch.medium.com/learn-databricks-sql-part-5-the-star-except-structs-24fe1cc94530) | [`parts/05_star/`](parts/05_star/) |
-| 6 | [VALUES, TABLE and FROM first](https://medium.com/@stefanko-ch/learn-databricks-sql-part-6-values-table-and-from-first-f21b577ebd93) | [`parts/06_values_table_from/`](parts/06_values_table_from/) |
+| 6 | [VALUES, TABLE and FROM first](https://stefanko-ch.medium.com/learn-databricks-sql-part-6-values-table-and-from-first-f21b577ebd93) | [`parts/06_values_table_from/`](parts/06_values_table_from/) |
+| 7 | [WHERE: filters, NULLs, and the traps](https://stefanko-ch.medium.com/learn-databricks-sql-part-7-where-filters-nulls-and-the-traps-dfc4e89dd543) | [`parts/07_where/`](parts/07_where/) |
+| 8 | [GROUP BY and HAVING](https://stefanko-ch.medium.com/learn-databricks-sql-part-8-group-by-and-having-45d4516f6967) | [`parts/08_group_by/`](parts/08_group_by/) |
 
 ## Exercises
 
