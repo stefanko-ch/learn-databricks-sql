@@ -55,7 +55,7 @@ JOIN VALUES
   ('card', 'Card'),
   ('twint', 'TWINT'),
   ('invoice', 'Invoice'),
-  (NULL, 'Not paid') AS l(payment_method, label)
+  (NULL, 'No payment method') AS l(payment_method, label)
   ON r.payment_method = l.payment_method
 GROUP BY l.label
 ORDER BY rentals DESC;
@@ -69,7 +69,7 @@ JOIN VALUES
   ('card', 'Card'),
   ('twint', 'TWINT'),
   ('invoice', 'Invoice'),
-  (NULL, 'Not paid') AS l(payment_method, label)
+  (NULL, 'No payment method') AS l(payment_method, label)
   ON r.payment_method <=> l.payment_method
 GROUP BY l.label
 ORDER BY rentals DESC;

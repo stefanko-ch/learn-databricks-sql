@@ -9,7 +9,9 @@ FROM stations AS s
 LEFT JOIN rentals AS r
   ON s.station_id = r.start_station_id
 GROUP BY s.name
-ORDER BY rentals DESC;
+ORDER BY
+  rentals DESC,
+  s.name;
 
 -- count(*) counts the row that the join has filled up
 SELECT

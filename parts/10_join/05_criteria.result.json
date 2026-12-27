@@ -135,7 +135,7 @@
    ]
   },
   {
-   "sql": "SELECT\n  l.label,\n  count(*) AS rentals\nFROM rentals AS r\nJOIN VALUES\n  ('card', 'Card'),\n  ('twint', 'TWINT'),\n  ('invoice', 'Invoice'),\n  (NULL, 'Not paid') AS l(payment_method, label)\n  ON r.payment_method = l.payment_method\nGROUP BY l.label\nORDER BY rentals DESC",
+   "sql": "SELECT\n  l.label,\n  count(*) AS rentals\nFROM rentals AS r\nJOIN VALUES\n  ('card', 'Card'),\n  ('twint', 'TWINT'),\n  ('invoice', 'Invoice'),\n  (NULL, 'No payment method') AS l(payment_method, label)\n  ON r.payment_method = l.payment_method\nGROUP BY l.label\nORDER BY rentals DESC",
    "columns": [
     {
      "name": "label",
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "sql": "SELECT\n  l.label,\n  count(*) AS rentals\nFROM rentals AS r\nJOIN VALUES\n  ('card', 'Card'),\n  ('twint', 'TWINT'),\n  ('invoice', 'Invoice'),\n  (NULL, 'Not paid') AS l(payment_method, label)\n  ON r.payment_method <=> l.payment_method\nGROUP BY l.label\nORDER BY rentals DESC",
+   "sql": "SELECT\n  l.label,\n  count(*) AS rentals\nFROM rentals AS r\nJOIN VALUES\n  ('card', 'Card'),\n  ('twint', 'TWINT'),\n  ('invoice', 'Invoice'),\n  (NULL, 'No payment method') AS l(payment_method, label)\n  ON r.payment_method <=> l.payment_method\nGROUP BY l.label\nORDER BY rentals DESC",
    "columns": [
     {
      "name": "label",
@@ -187,7 +187,7 @@
      3
     ],
     [
-     "Not paid",
+     "No payment method",
      2
     ]
    ]

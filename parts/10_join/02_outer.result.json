@@ -13,7 +13,7 @@
    "rows": []
   },
   {
-   "sql": "SELECT\n  s.name,\n  count(r.rental_id) AS rentals\nFROM stations AS s\nLEFT JOIN rentals AS r\n  ON s.station_id = r.start_station_id\nGROUP BY s.name\nORDER BY rentals DESC",
+   "sql": "SELECT\n  s.name,\n  count(r.rental_id) AS rentals\nFROM stations AS s\nLEFT JOIN rentals AS r\n  ON s.station_id = r.start_station_id\nGROUP BY s.name\nORDER BY\n  rentals DESC,\n  s.name",
    "columns": [
     {
      "name": "name",
