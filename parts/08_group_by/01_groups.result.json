@@ -1,0 +1,321 @@
+{
+ "file": "01_groups.sql",
+ "ran_on": "2026-12-26",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  count(*) AS bikes,\n  sum(purchase_price) AS total_price\nFROM bikes",
+   "columns": [
+    {
+     "name": "bikes",
+     "type": "bigint"
+    },
+    {
+     "name": "total_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     12,
+     "34610.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  bike_type,\n  purchase_price\nFROM bikes\nORDER BY\n  bike_type,\n  bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     10,
+     "cargo",
+     "5600.00"
+    ],
+    [
+     11,
+     "cargo",
+     "5600.00"
+    ],
+    [
+     1,
+     "city",
+     "890.00"
+    ],
+    [
+     2,
+     "city",
+     "890.00"
+    ],
+    [
+     3,
+     "city",
+     "940.00"
+    ],
+    [
+     4,
+     "city",
+     "1120.00"
+    ],
+    [
+     5,
+     "city",
+     "1150.00"
+    ],
+    [
+     6,
+     "e-bike",
+     "3400.00"
+    ],
+    [
+     7,
+     "e-bike",
+     "3250.00"
+    ],
+    [
+     8,
+     "e-bike",
+     "3890.00"
+    ],
+    [
+     9,
+     "e-bike",
+     "3890.00"
+    ],
+    [
+     12,
+     "e-bike",
+     "3990.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  count(*) AS bikes,\n  sum(purchase_price) AS total_price\nFROM bikes\nGROUP BY bike_type\nORDER BY bike_type",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    },
+    {
+     "name": "total_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     2,
+     "11200.00"
+    ],
+    [
+     "city",
+     5,
+     "4990.00"
+    ],
+    [
+     "e-bike",
+     5,
+     "18420.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  model,\n  count(*) AS bikes\nFROM bikes\nGROUP BY bike_type",
+   "error": {
+    "class": "MISSING_AGGREGATION",
+    "message": "[MISSING_AGGREGATION] The non-aggregating expression \"model\" is based on columns which are not participating in the GROUP BY clause.\nAdd the columns or the expression to the GROUP BY, aggregate the expression, or use \"any_value(model)\" if you do not care which of the values within a group is returned. SQLSTATE: 42803"
+   }
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  model,\n  count(*) AS bikes\nFROM bikes\nGROUP BY\n  bike_type,\n  model\nORDER BY\n  bike_type,\n  model",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "Cargo L",
+     2
+    ],
+    [
+     "city",
+     "Tour 3",
+     3
+    ],
+    [
+     "city",
+     "Urban S",
+     2
+    ],
+    [
+     "e-bike",
+     "Volt E1",
+     2
+    ],
+    [
+     "e-bike",
+     "Volt E2",
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  array_sort(collect_set(model)) AS models,\n  count(*) AS bikes\nFROM bikes\nGROUP BY bike_type\nORDER BY bike_type",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "models",
+     "type": "array"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "[\"Cargo L\"]",
+     2
+    ],
+    [
+     "city",
+     "[\"Tour 3\",\"Urban S\"]",
+     5
+    ],
+    [
+     "e-bike",
+     "[\"Volt E1\",\"Volt E2\"]",
+     5
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  any_value(model) AS a_model\nFROM bikes\nGROUP BY bike_type\nORDER BY bike_type",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "a_model",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "Cargo L"
+    ],
+    [
+     "city",
+     "Tour 3"
+    ],
+    [
+     "e-bike",
+     "Volt E1"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT count(*) AS bikes\nFROM bikes\nGROUP BY bike_type\nORDER BY bikes",
+   "columns": [
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     2
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT bike_type\nFROM bikes\nGROUP BY bike_type\nORDER BY bike_type",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "cargo"
+    ],
+    [
+     "city"
+    ],
+    [
+     "e-bike"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT max(count(*)) AS most_bikes\nFROM bikes\nGROUP BY bike_type",
+   "error": {
+    "class": "NESTED_AGGREGATE_FUNCTION",
+    "message": "[NESTED_AGGREGATE_FUNCTION] It is not allowed to use an aggregate function in the argument of another aggregate function. Please use the inner aggregate function in a sub-query. SQLSTATE: 42607; line 1 pos 11"
+   }
+  },
+  {
+   "sql": "SELECT max(bikes) AS most_bikes\nFROM (\n  SELECT count(*) AS bikes\n  FROM bikes\n  GROUP BY bike_type\n)",
+   "columns": [
+    {
+     "name": "most_bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     5
+    ]
+   ]
+  }
+ ]
+}
