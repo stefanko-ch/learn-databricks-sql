@@ -1,0 +1,138 @@
+{
+ "file": "01_scalar.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  rental_id,\n  price_chf\nFROM rentals\nWHERE price_chf > avg(price_chf)",
+   "error": {
+    "class": "INVALID_WHERE_CONDITION",
+    "message": "[INVALID_WHERE_CONDITION] The WHERE condition \"(price_chf > avg(price_chf))\" contains invalid expressions: avg(sql_playground.velo.rentals.price_chf).\nRewrite the query to avoid window functions, aggregate functions, and generator functions in the WHERE clause. SQLSTATE: 42903; line 1 pos 0"
+   }
+  },
+  {
+   "sql": "SELECT round(avg(price_chf), 2) AS average_price\nFROM rentals",
+   "columns": [
+    {
+     "name": "average_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "6.12"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  rental_id,\n  price_chf\nFROM rentals\nWHERE price_chf > (SELECT avg(price_chf) FROM rentals)\nORDER BY rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     4,
+     "18.00"
+    ],
+    [
+     11,
+     "18.00"
+    ],
+    [
+     19,
+     "24.50"
+    ],
+    [
+     20,
+     "9.00"
+    ],
+    [
+     22,
+     "12.50"
+    ],
+    [
+     29,
+     "9.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  rental_id,\n  price_chf,\n  round(price_chf - (SELECT avg(price_chf) FROM rentals), 2) AS above_average\nFROM rentals\nWHERE payment_method = 'invoice'\nORDER BY rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    },
+    {
+     "name": "above_average",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     10,
+     "4.00",
+     "-2.12"
+    ],
+    [
+     20,
+     "9.00",
+     "2.88"
+    ],
+    [
+     28,
+     "5.50",
+     "-0.62"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT rental_id\nFROM rentals\nWHERE price_chf > (\n  SELECT price_chf\n  FROM rentals\n  WHERE payment_method = 'invoice'\n)",
+   "error": {
+    "class": "SCALAR_SUBQUERY_TOO_MANY_ROWS",
+    "message": "[SCALAR_SUBQUERY_TOO_MANY_ROWS] More than one row returned by a subquery used as an expression. SQLSTATE: 21000\n== SQL (line 3, position 19) ==\nWHERE price_chf > (\n                  ^\n  SELECT price_chf\n^^^^^^^^^^^^^^^^^^\n  FROM rentals\n^^^^^^^^^^^^^^\n  WHERE payment_method = 'invoice'\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n)\n^"
+   }
+  },
+  {
+   "sql": "SELECT rental_id\nFROM rentals\nWHERE price_chf > (\n  SELECT\n    min(price_chf),\n    max(price_chf)\n  FROM rentals\n  WHERE payment_method = 'invoice'\n)",
+   "error": {
+    "class": "INVALID_SUBQUERY_EXPRESSION.SCALAR_SUBQUERY_RETURN_MORE_THAN_ONE_OUTPUT_COLUMN",
+    "message": "[INVALID_SUBQUERY_EXPRESSION.SCALAR_SUBQUERY_RETURN_MORE_THAN_ONE_OUTPUT_COLUMN] Invalid subquery: Scalar subquery must return only one column, but got 2. SQLSTATE: 42823; line 3 pos 18"
+   }
+  },
+  {
+   "sql": "SELECT count(*) AS rentals\nFROM rentals\nWHERE price_chf > (\n  SELECT price_chf\n  FROM rentals\n  WHERE rental_id = 1000\n)",
+   "columns": [
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ]
+  }
+ ]
+}

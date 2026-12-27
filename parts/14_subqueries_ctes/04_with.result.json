@@ -1,0 +1,233 @@
+{
+ "file": "04_with.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "WITH per_customer AS (\n  SELECT\n    customer_id,\n    sum(price_chf) AS revenue\n  FROM rentals\n  GROUP BY customer_id\n)\nSELECT\n  customer_id,\n  revenue\nFROM per_customer\nWHERE revenue > (SELECT avg(revenue) FROM per_customer)\nORDER BY\n  revenue DESC,\n  customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     5,
+     "39.00"
+    ],
+    [
+     7,
+     "39.00"
+    ],
+    [
+     3,
+     "21.00"
+    ],
+    [
+     2,
+     "19.00"
+    ],
+    [
+     8,
+     "18.50"
+    ]
+   ]
+  },
+  {
+   "sql": "WITH per_customer AS (\n  SELECT\n    customer_id,\n    sum(price_chf) AS revenue\n  FROM rentals\n  GROUP BY customer_id\n),\ntotal AS (\n  SELECT sum(revenue) AS total_revenue\n  FROM per_customer\n)\nSELECT\n  p.customer_id,\n  c.last_name,\n  p.revenue,\n  round(100 * p.revenue / t.total_revenue, 1) AS percent\nFROM per_customer AS p\nCROSS JOIN total AS t\nLEFT JOIN customers AS c\n  ON p.customer_id = c.customer_id\nORDER BY\n  p.revenue DESC,\n  p.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    },
+    {
+     "name": "percent",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     5,
+     "Fischer",
+     "39.00",
+     "22.0"
+    ],
+    [
+     7,
+     "Brunner",
+     "39.00",
+     "22.0"
+    ],
+    [
+     3,
+     "Weber",
+     "21.00",
+     "11.8"
+    ],
+    [
+     2,
+     "Schmid",
+     "19.00",
+     "10.7"
+    ],
+    [
+     8,
+     "Stadtkurier GmbH",
+     "18.50",
+     "10.4"
+    ],
+    [
+     6,
+     "Müller",
+     "12.00",
+     "6.8"
+    ],
+    [
+     1,
+     "Keller",
+     "10.50",
+     "5.9"
+    ],
+    [
+     4,
+     "Meier",
+     "8.50",
+     "4.8"
+    ],
+    [
+     9,
+     "MEIER",
+     "7.50",
+     "4.2"
+    ],
+    [
+     99,
+     null,
+     "2.50",
+     "1.4"
+    ]
+   ]
+  },
+  {
+   "sql": "WITH per_customer AS (\n  SELECT\n    customer_id,\n    sum(price_chf) AS revenue\n  FROM rentals\n  GROUP BY customer_id\n)\nSELECT *\nFROM per_customer\nORDER BY\n  revenue DESC,\n  customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     5,
+     "39.00"
+    ],
+    [
+     7,
+     "39.00"
+    ],
+    [
+     3,
+     "21.00"
+    ],
+    [
+     2,
+     "19.00"
+    ],
+    [
+     8,
+     "18.50"
+    ],
+    [
+     6,
+     "12.00"
+    ],
+    [
+     1,
+     "10.50"
+    ],
+    [
+     4,
+     "8.50"
+    ],
+    [
+     9,
+     "7.50"
+    ],
+    [
+     99,
+     "2.50"
+    ]
+   ]
+  },
+  {
+   "sql": "WITH total AS (\n  SELECT sum(revenue) AS total_revenue\n  FROM per_customer\n),\nper_customer AS (\n  SELECT\n    customer_id,\n    sum(price_chf) AS revenue\n  FROM rentals\n  GROUP BY customer_id\n)\nSELECT total_revenue\nFROM total",
+   "error": {
+    "class": "TABLE_OR_VIEW_NOT_FOUND",
+    "message": "[TABLE_OR_VIEW_NOT_FOUND] The table or view `per_customer` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.`builtin`, `system`.`ai`, `system`.`session`, `sql_playground`.`velo`].\nIf you did not qualify the name with a schema, verify the current_schema() output, or qualify the name with the correct schema and catalog.\nTo tolerate the error on drop use DROP VIEW IF EXISTS or DROP TABLE IF EXISTS. SQLSTATE: 42P01; line 3 pos 7"
+   }
+  },
+  {
+   "sql": "WITH stations AS (\n  SELECT *\n  FROM stations\n  WHERE opened_on >= DATE'2024-01-01'\n)\nSELECT\n  station_id,\n  name\nFROM stations\nORDER BY station_id",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     5,
+     "Kantonsspital"
+    ],
+    [
+     6,
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "WITH per_customer AS (\n  SELECT\n    customer_id,\n    sum(price_chf) AS revenue\n  FROM rentals\n  GROUP BY customer_id\n)\nSELECT round(avg(revenue), 2) AS average_revenue\nFROM per_customer",
+   "columns": [
+    {
+     "name": "average_revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "17.75"
+    ]
+   ]
+  }
+ ]
+}
