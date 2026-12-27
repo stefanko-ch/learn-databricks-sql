@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571 428" width="571" height="428" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<rect width="571" height="428" fill="#ffffff"/>
+<text x="40" y="48" font-size="18" font-weight="700" fill="#1b1f23">GROUP BY ROLLUP (bike_type, model)</text>
+<rect x="40" y="72" width="381" height="46" fill="#eef1f4"/>
+<rect x="40" y="328" width="381" height="30" fill="#e3f0fb"/>
+<rect x="40" y="238" width="381" height="30" fill="#e3f0fb"/>
+<rect x="40" y="148" width="381" height="30" fill="#e3f0fb"/>
+<rect x="40" y="358" width="381" height="30" fill="#fde8d8"/>
+<text x="53" y="91" text-anchor="start" font-weight="700" fill="#1b1f23">bike_type</text>
+<text x="53" y="109" text-anchor="start" font-size="11" fill="#8a939c">string</text>
+<text x="53" y="138" text-anchor="start" fill="#1b1f23">cargo</text>
+<text x="53" y="168" text-anchor="start" fill="#1b1f23">cargo</text>
+<text x="53" y="198" text-anchor="start" fill="#1b1f23">city</text>
+<text x="53" y="228" text-anchor="start" fill="#1b1f23">city</text>
+<text x="53" y="258" text-anchor="start" fill="#1b1f23">city</text>
+<text x="53" y="288" text-anchor="start" fill="#1b1f23">e-bike</text>
+<text x="53" y="318" text-anchor="start" fill="#1b1f23">e-bike</text>
+<text x="53" y="348" text-anchor="start" fill="#1b1f23">e-bike</text>
+<text x="53" y="378" text-anchor="start" fill="#8a939c" font-style="italic">NULL</text>
+<text x="155" y="91" text-anchor="start" font-weight="700" fill="#1b1f23">model</text>
+<text x="155" y="109" text-anchor="start" font-size="11" fill="#8a939c">string</text>
+<text x="155" y="138" text-anchor="start" fill="#1b1f23">Cargo L</text>
+<text x="155" y="168" text-anchor="start" fill="#8a939c" font-style="italic">NULL</text>
+<text x="155" y="198" text-anchor="start" fill="#1b1f23">Tour 3</text>
+<text x="155" y="228" text-anchor="start" fill="#1b1f23">Urban S</text>
+<text x="155" y="258" text-anchor="start" fill="#8a939c" font-style="italic">NULL</text>
+<text x="155" y="288" text-anchor="start" fill="#1b1f23">Volt E1</text>
+<text x="155" y="318" text-anchor="start" fill="#1b1f23">Volt E2</text>
+<text x="155" y="348" text-anchor="start" fill="#8a939c" font-style="italic">NULL</text>
+<text x="155" y="378" text-anchor="start" fill="#8a939c" font-style="italic">NULL</text>
+<text x="290" y="91" text-anchor="end" font-weight="700" fill="#1b1f23">bikes</text>
+<text x="290" y="109" text-anchor="end" font-size="11" fill="#8a939c">bigint</text>
+<text x="290" y="138" text-anchor="end" fill="#1b1f23">2</text>
+<text x="290" y="168" text-anchor="end" fill="#1b1f23">2</text>
+<text x="290" y="198" text-anchor="end" fill="#1b1f23">3</text>
+<text x="290" y="228" text-anchor="end" fill="#1b1f23">2</text>
+<text x="290" y="258" text-anchor="end" fill="#1b1f23">5</text>
+<text x="290" y="288" text-anchor="end" fill="#1b1f23">2</text>
+<text x="290" y="318" text-anchor="end" fill="#1b1f23">3</text>
+<text x="290" y="348" text-anchor="end" fill="#1b1f23">5</text>
+<text x="290" y="378" text-anchor="end" fill="#b4571c">12</text>
+<text x="408" y="91" text-anchor="end" font-weight="700" fill="#1b1f23">total_price</text>
+<text x="408" y="109" text-anchor="end" font-size="11" fill="#8a939c">decimal</text>
+<text x="408" y="138" text-anchor="end" fill="#1b1f23">11200.00</text>
+<text x="408" y="168" text-anchor="end" fill="#1b1f23">11200.00</text>
+<text x="408" y="198" text-anchor="end" fill="#1b1f23">2720.00</text>
+<text x="408" y="228" text-anchor="end" fill="#1b1f23">2270.00</text>
+<text x="408" y="258" text-anchor="end" fill="#1b1f23">4990.00</text>
+<text x="408" y="288" text-anchor="end" fill="#1b1f23">6650.00</text>
+<text x="408" y="318" text-anchor="end" fill="#1b1f23">11770.00</text>
+<text x="408" y="348" text-anchor="end" fill="#1b1f23">18420.00</text>
+<text x="408" y="378" text-anchor="end" fill="#b4571c">34610.00</text>
+<line x1="40" x2="421" y1="118" y2="118" stroke="#d9dee3"/>
+<line x1="40" x2="421" y1="148" y2="148" stroke="#d9dee3"/>
+<line x1="40" x2="421" y1="178" y2="178" stroke="#d9dee3"/>
+<line x1="40" x2="421" y1="208" y2="208" stroke="#d9dee3"/>
+<line x1="40" x2="421" y1="238" y2="238" stroke="#d9dee3"/>
+<line x1="40" x2="421" y1="268" y2="268" stroke="#d9dee3"/>
+<line x1="40" x2="421" y1="298" y2="298" stroke="#d9dee3"/>
+<line x1="40" x2="421" y1="328" y2="328" stroke="#d9dee3"/>
+<line x1="40" x2="421" y1="358" y2="358" stroke="#d9dee3"/>
+<line x1="40" x2="421" y1="388" y2="388" stroke="#d9dee3"/>
+<text x="441" y="168" font-size="14" fill="#2f6fab" font-family="-apple-system, Helvetica, Arial, sans-serif">all cargo bikes</text>
+<text x="441" y="258" font-size="14" fill="#2f6fab" font-family="-apple-system, Helvetica, Arial, sans-serif">all city bikes</text>
+<text x="441" y="348" font-size="14" fill="#2f6fab" font-family="-apple-system, Helvetica, Arial, sans-serif">all e-bikes</text>
+<text x="441" y="378" font-size="14" fill="#b4571c" font-family="-apple-system, Helvetica, Arial, sans-serif">all bikes</text>
+</svg>

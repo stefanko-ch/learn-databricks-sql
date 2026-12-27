@@ -1,0 +1,482 @@
+{
+ "file": "01_rollup.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  model,\n  count(*) AS bikes,\n  sum(purchase_price) AS total_price\nFROM bikes\nGROUP BY\n  bike_type,\n  model\nORDER BY\n  bike_type,\n  model",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    },
+    {
+     "name": "total_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "Cargo L",
+     2,
+     "11200.00"
+    ],
+    [
+     "city",
+     "Tour 3",
+     3,
+     "2720.00"
+    ],
+    [
+     "city",
+     "Urban S",
+     2,
+     "2270.00"
+    ],
+    [
+     "e-bike",
+     "Volt E1",
+     2,
+     "6650.00"
+    ],
+    [
+     "e-bike",
+     "Volt E2",
+     3,
+     "11770.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  model,\n  count(*) AS bikes,\n  sum(purchase_price) AS total_price\nFROM bikes\nGROUP BY ROLLUP (bike_type, model)\nORDER BY\n  bike_type NULLS LAST,\n  model NULLS LAST",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    },
+    {
+     "name": "total_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "Cargo L",
+     2,
+     "11200.00"
+    ],
+    [
+     "cargo",
+     null,
+     2,
+     "11200.00"
+    ],
+    [
+     "city",
+     "Tour 3",
+     3,
+     "2720.00"
+    ],
+    [
+     "city",
+     "Urban S",
+     2,
+     "2270.00"
+    ],
+    [
+     "city",
+     null,
+     5,
+     "4990.00"
+    ],
+    [
+     "e-bike",
+     "Volt E1",
+     2,
+     "6650.00"
+    ],
+    [
+     "e-bike",
+     "Volt E2",
+     3,
+     "11770.00"
+    ],
+    [
+     "e-bike",
+     null,
+     5,
+     "18420.00"
+    ],
+    [
+     null,
+     null,
+     12,
+     "34610.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  model,\n  count(*) AS bikes,\n  sum(purchase_price) AS total_price\nFROM bikes\nGROUP BY\n  bike_type,\n  model\nUNION ALL\nSELECT\n  bike_type,\n  NULL,\n  count(*),\n  sum(purchase_price)\nFROM bikes\nGROUP BY bike_type\nUNION ALL\nSELECT\n  NULL,\n  NULL,\n  count(*),\n  sum(purchase_price)\nFROM bikes\nORDER BY\n  bike_type NULLS LAST,\n  model NULLS LAST",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    },
+    {
+     "name": "total_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "Cargo L",
+     2,
+     "11200.00"
+    ],
+    [
+     "cargo",
+     null,
+     2,
+     "11200.00"
+    ],
+    [
+     "city",
+     "Tour 3",
+     3,
+     "2720.00"
+    ],
+    [
+     "city",
+     "Urban S",
+     2,
+     "2270.00"
+    ],
+    [
+     "city",
+     null,
+     5,
+     "4990.00"
+    ],
+    [
+     "e-bike",
+     "Volt E1",
+     2,
+     "6650.00"
+    ],
+    [
+     "e-bike",
+     "Volt E2",
+     3,
+     "11770.00"
+    ],
+    [
+     "e-bike",
+     null,
+     5,
+     "18420.00"
+    ],
+    [
+     null,
+     null,
+     12,
+     "34610.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  model,\n  bike_type,\n  count(*) AS bikes\nFROM bikes\nGROUP BY ROLLUP (model, bike_type)\nORDER BY\n  model NULLS LAST,\n  bike_type NULLS LAST",
+   "columns": [
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "Cargo L",
+     "cargo",
+     2
+    ],
+    [
+     "Cargo L",
+     null,
+     2
+    ],
+    [
+     "Tour 3",
+     "city",
+     3
+    ],
+    [
+     "Tour 3",
+     null,
+     3
+    ],
+    [
+     "Urban S",
+     "city",
+     2
+    ],
+    [
+     "Urban S",
+     null,
+     2
+    ],
+    [
+     "Volt E1",
+     "e-bike",
+     2
+    ],
+    [
+     "Volt E1",
+     null,
+     2
+    ],
+    [
+     "Volt E2",
+     "e-bike",
+     3
+    ],
+    [
+     "Volt E2",
+     null,
+     3
+    ],
+    [
+     null,
+     null,
+     12
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  model,\n  count(*) AS bikes\nFROM bikes\nGROUP BY\n  bike_type,\n  ROLLUP (model)\nORDER BY\n  bike_type,\n  model NULLS LAST",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "Cargo L",
+     2
+    ],
+    [
+     "cargo",
+     null,
+     2
+    ],
+    [
+     "city",
+     "Tour 3",
+     3
+    ],
+    [
+     "city",
+     "Urban S",
+     2
+    ],
+    [
+     "city",
+     null,
+     5
+    ],
+    [
+     "e-bike",
+     "Volt E1",
+     2
+    ],
+    [
+     "e-bike",
+     "Volt E2",
+     3
+    ],
+    [
+     "e-bike",
+     null,
+     5
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  model,\n  count(*) AS bikes\nFROM bikes\nGROUP BY ROLLUP ((bike_type, model))\nORDER BY\n  bike_type NULLS LAST,\n  model NULLS LAST",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "Cargo L",
+     2
+    ],
+    [
+     "city",
+     "Tour 3",
+     3
+    ],
+    [
+     "city",
+     "Urban S",
+     2
+    ],
+    [
+     "e-bike",
+     "Volt E1",
+     2
+    ],
+    [
+     "e-bike",
+     "Volt E2",
+     3
+    ],
+    [
+     null,
+     null,
+     12
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  model,\n  count(*) AS bikes,\n  sum(purchase_price) AS total_price\nFROM bikes\nGROUP BY\n  bike_type,\n  model\nWITH ROLLUP\nORDER BY\n  bike_type NULLS LAST,\n  model NULLS LAST",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    },
+    {
+     "name": "total_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "Cargo L",
+     2,
+     "11200.00"
+    ],
+    [
+     "cargo",
+     null,
+     2,
+     "11200.00"
+    ],
+    [
+     "city",
+     "Tour 3",
+     3,
+     "2720.00"
+    ],
+    [
+     "city",
+     "Urban S",
+     2,
+     "2270.00"
+    ],
+    [
+     "city",
+     null,
+     5,
+     "4990.00"
+    ],
+    [
+     "e-bike",
+     "Volt E1",
+     2,
+     "6650.00"
+    ],
+    [
+     "e-bike",
+     "Volt E2",
+     3,
+     "11770.00"
+    ],
+    [
+     "e-bike",
+     null,
+     5,
+     "18420.00"
+    ],
+    [
+     null,
+     null,
+     12,
+     "34610.00"
+    ]
+   ]
+  }
+ ]
+}
