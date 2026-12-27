@@ -1,0 +1,124 @@
+{
+ "file": "03_rules.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  first_name,\n  last_name\nFROM customers\nWHERE customer_id = 1\nUNION ALL\nSELECT\n  last_name,\n  first_name\nFROM customers\nWHERE customer_id = 2\nORDER BY first_name",
+   "columns": [
+    {
+     "name": "first_name",
+     "type": "string"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     "Luca",
+     "Keller"
+    ],
+    [
+     "Schmid",
+     "Mia"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  station_id,\n  name\nFROM stations\nUNION ALL\nSELECT bike_id\nFROM bikes",
+   "error": {
+    "class": "NUM_COLUMNS_MISMATCH",
+    "message": "[NUM_COLUMNS_MISMATCH] UNION can only be performed on inputs with the same number of columns, but the first input has 2 columns and the second input has 1 columns. SQLSTATE: 42826; line 1 pos 0"
+   }
+  },
+  {
+   "sql": "SELECT opened_on\nFROM stations\nUNION ALL\nSELECT capacity\nFROM stations",
+   "error": {
+    "class": "INCOMPATIBLE_COLUMN_TYPE",
+    "message": "[INCOMPATIBLE_COLUMN_TYPE] UNION can only be performed on tables with compatible column types. The first column of the second table is \"INT\" type which is not compatible with \"DATE\" at the same column of the first table.. SQLSTATE: 42825; line 1 pos 0"
+   }
+  },
+  {
+   "sql": "SELECT station_id\nFROM stations\nUNION ALL\nSELECT name\nFROM stations",
+   "error": {
+    "class": "CAST_INVALID_INPUT",
+    "message": "[CAST_INVALID_INPUT] The value 'Bahnhof' of the type \"STRING\" cannot be cast to \"BIGINT\" because it is malformed. Correct the value as per the syntax, or change its target type. Use `try_cast` to tolerate malformed input and return NULL instead. SQLSTATE: 22018\n== SQL (line 1, position 1) ==\nSELECT station_id\n^^^^^^^^^^^^^^^^^\nFROM stations\n^^^^^^^^^^^^^\nUNION ALL\n^^^^^^^^^\nSELECT name\n^^^^^^^^^^^\nFROM stations\n^^^^^^^^^^^^^"
+   }
+  },
+  {
+   "sql": "SELECT station_id\nFROM stations\nORDER BY station_id\nUNION ALL\nSELECT bike_id\nFROM bikes",
+   "error": {
+    "class": "PARSE_SYNTAX_ERROR",
+    "message": "[PARSE_SYNTAX_ERROR] Syntax error at or near 'UNION'. SQLSTATE: 42601 (line 4, pos 0)"
+   }
+  },
+  {
+   "sql": "(\n  SELECT\n    rental_id,\n    distance_km\n  FROM rentals\n  WHERE distance_km IS NOT NULL\n  ORDER BY distance_km\n  LIMIT 1\n)\nUNION ALL\n(\n  SELECT\n    rental_id,\n    distance_km\n  FROM rentals\n  ORDER BY distance_km DESC\n  LIMIT 1\n)\nORDER BY distance_km",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "distance_km",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     16,
+     "1.9"
+    ],
+    [
+     19,
+     "14.2"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'cargo'\nUNION\nSELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'e-bike'\nINTERSECT\nSELECT customer_id\nFROM rentals\nWHERE payment_method = 'invoice'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ]
+  },
+  {
+   "sql": "(\n  SELECT r.customer_id\n  FROM rentals AS r\n  JOIN bikes AS b\n    ON r.bike_id = b.bike_id\n  WHERE b.bike_type = 'cargo'\n  UNION\n  SELECT r.customer_id\n  FROM rentals AS r\n  JOIN bikes AS b\n    ON r.bike_id = b.bike_id\n  WHERE b.bike_type = 'e-bike'\n)\nINTERSECT\nSELECT customer_id\nFROM rentals\nWHERE payment_method = 'invoice'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     8
+    ]
+   ]
+  }
+ ]
+}

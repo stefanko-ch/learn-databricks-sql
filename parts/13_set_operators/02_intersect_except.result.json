@@ -1,0 +1,194 @@
+{
+ "file": "02_intersect_except.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'cargo'\nINTERSECT\nSELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'e-bike'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     7
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'cargo'\nEXCEPT\nSELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'e-bike'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     5
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'e-bike'\nEXCEPT\nSELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'cargo'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [
+     8
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT station_id\nFROM stations\nEXCEPT\nSELECT home_station_id\nFROM bikes",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  s.station_id,\n  s.name\nFROM stations AS s\nLEFT ANTI JOIN bikes AS b\n  ON s.station_id = b.home_station_id",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     6,
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT home_station_id\nFROM bikes\nINTERSECT\nSELECT end_station_id\nFROM rentals\nORDER BY home_station_id",
+   "columns": [
+    {
+     "name": "home_station_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     null
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT DISTINCT b.home_station_id\nFROM bikes AS b\nJOIN rentals AS r\n  ON b.home_station_id = r.end_station_id\nORDER BY b.home_station_id",
+   "columns": [
+    {
+     "name": "home_station_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT start_station_id\nFROM rentals\nEXCEPT\nSELECT end_station_id\nFROM rentals",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT start_station_id\nFROM rentals\nEXCEPT ALL\nSELECT end_station_id\nFROM rentals\nORDER BY start_station_id",
+   "columns": [
+    {
+     "name": "start_station_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ]
+   ]
+  }
+ ]
+}
