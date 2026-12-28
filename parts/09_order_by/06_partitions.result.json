@@ -1,0 +1,326 @@
+{
+ "file": "06_partitions.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  spark_partition_id() AS partition,\n  bike_id,\n  purchase_price\nFROM (\n  SELECT /*+ REPARTITION(3) */\n    *\n  FROM bikes\n)\nSORT BY purchase_price",
+   "columns": [
+    {
+     "name": "partition",
+     "type": "int"
+    },
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     0,
+     1,
+     "890.00"
+    ],
+    [
+     0,
+     4,
+     "1120.00"
+    ],
+    [
+     0,
+     7,
+     "3250.00"
+    ],
+    [
+     0,
+     10,
+     "5600.00"
+    ],
+    [
+     1,
+     2,
+     "890.00"
+    ],
+    [
+     1,
+     5,
+     "1150.00"
+    ],
+    [
+     1,
+     8,
+     "3890.00"
+    ],
+    [
+     1,
+     11,
+     "5600.00"
+    ],
+    [
+     2,
+     3,
+     "940.00"
+    ],
+    [
+     2,
+     6,
+     "3400.00"
+    ],
+    [
+     2,
+     9,
+     "3890.00"
+    ],
+    [
+     2,
+     12,
+     "3990.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  spark_partition_id() AS partition,\n  bike_type,\n  bike_id\nFROM (\n  SELECT *\n  FROM bikes\n  DISTRIBUTE BY bike_type\n)\nSORT BY bike_id DESC",
+   "columns": [
+    {
+     "name": "partition",
+     "type": "int"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bike_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     0,
+     "e-bike",
+     12
+    ],
+    [
+     0,
+     "cargo",
+     11
+    ],
+    [
+     0,
+     "cargo",
+     10
+    ],
+    [
+     0,
+     "e-bike",
+     9
+    ],
+    [
+     0,
+     "e-bike",
+     8
+    ],
+    [
+     0,
+     "e-bike",
+     7
+    ],
+    [
+     0,
+     "e-bike",
+     6
+    ],
+    [
+     0,
+     "city",
+     5
+    ],
+    [
+     0,
+     "city",
+     4
+    ],
+    [
+     0,
+     "city",
+     3
+    ],
+    [
+     0,
+     "city",
+     2
+    ],
+    [
+     0,
+     "city",
+     1
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  spark_partition_id() AS partition,\n  bike_type,\n  bike_id\nFROM (\n  SELECT /*+ REPARTITION(3, bike_type) */\n    *\n  FROM bikes\n)\nSORT BY bike_id DESC",
+   "columns": [
+    {
+     "name": "partition",
+     "type": "int"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bike_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     0,
+     "cargo",
+     11
+    ],
+    [
+     0,
+     "cargo",
+     10
+    ],
+    [
+     1,
+     "city",
+     5
+    ],
+    [
+     1,
+     "city",
+     4
+    ],
+    [
+     1,
+     "city",
+     3
+    ],
+    [
+     1,
+     "city",
+     2
+    ],
+    [
+     1,
+     "city",
+     1
+    ],
+    [
+     2,
+     "e-bike",
+     12
+    ],
+    [
+     2,
+     "e-bike",
+     9
+    ],
+    [
+     2,
+     "e-bike",
+     8
+    ],
+    [
+     2,
+     "e-bike",
+     7
+    ],
+    [
+     2,
+     "e-bike",
+     6
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  bike_id\nFROM bikes\nCLUSTER BY bike_type",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bike_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     10
+    ],
+    [
+     "cargo",
+     11
+    ],
+    [
+     "city",
+     1
+    ],
+    [
+     "city",
+     2
+    ],
+    [
+     "city",
+     3
+    ],
+    [
+     "city",
+     4
+    ],
+    [
+     "city",
+     5
+    ],
+    [
+     "e-bike",
+     6
+    ],
+    [
+     "e-bike",
+     7
+    ],
+    [
+     "e-bike",
+     8
+    ],
+    [
+     "e-bike",
+     9
+    ],
+    [
+     "e-bike",
+     12
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT bike_id\nFROM bikes\nORDER BY bike_id\nSORT BY bike_id",
+   "error": {
+    "class": "UNSUPPORTED_FEATURE.COMBINATION_QUERY_RESULT_CLAUSES",
+    "message": "[UNSUPPORTED_FEATURE.COMBINATION_QUERY_RESULT_CLAUSES] The feature is not supported: Combination of ORDER BY/SORT BY/DISTRIBUTE BY/CLUSTER BY. SQLSTATE: 0A000\n== SQL (line 3, position 1) ==\nORDER BY bike_id\n^^^^^^^^^^^^^^^^\nSORT BY bike_id\n^^^^^^^^^^^^^^^"
+   }
+  },
+  {
+   "sql": "EXPLAIN\nSELECT\n  bike_type,\n  count(*) AS bikes\nFROM (\n  SELECT *\n  FROM bikes\n  ORDER BY purchase_price DESC\n)\nGROUP BY bike_type"
+  }
+ ]
+}

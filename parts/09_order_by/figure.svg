@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 772" width="816" height="772" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<rect width="816" height="772" fill="#ffffff"/>
+<text x="40" y="52" font-size="20" font-weight="700" fill="#1b1f23" xml:space="preserve">SELECT</text><text x="40" y="78" font-size="20" font-weight="700" fill="#1b1f23" xml:space="preserve">  bike_id,</text><text x="40" y="104" font-size="20" font-weight="700" fill="#1b1f23" xml:space="preserve">  model,</text><text x="40" y="130" font-size="20" font-weight="700" fill="#1b1f23" xml:space="preserve">  purchase_price</text><text x="40" y="156" font-size="20" font-weight="700" fill="#1b1f23" xml:space="preserve">FROM bikes</text><text x="40" y="182" font-size="20" font-weight="700" fill="#1b1f23" xml:space="preserve">ORDER BY</text><text x="40" y="208" font-size="20" font-weight="700" fill="#1b1f23" xml:space="preserve">  purchase_price DESC,</text><text x="40" y="234" font-size="20" font-weight="700" fill="#1b1f23" xml:space="preserve">  bike_id</text><text x="40" y="260" font-size="20" font-weight="700" fill="#1b1f23" xml:space="preserve">LIMIT 3;</text>
+<text x="40" y="312" font-size="12" fill="#8a939c" font-family="-apple-system, Helvetica, Arial, sans-serif">bikes: twelve rows, in no particular order</text>
+<text x="463.20000000000005" y="312" font-size="12" fill="#8a939c" font-family="-apple-system, Helvetica, Arial, sans-serif">the result: the three most expensive</text>
+<rect x="40" y="326" width="313" height="46" fill="#eef1f4"/>
+<rect x="40" y="642" width="313" height="30" fill="#e3f0fb"/>
+<rect x="40" y="672" width="313" height="30" fill="#e3f0fb"/>
+<rect x="40" y="702" width="313" height="30" fill="#e3f0fb"/>
+<text x="112" y="345" text-anchor="end" font-weight="700" fill="#1b1f23">bike_id</text>
+<text x="112" y="363" text-anchor="end" font-size="11" fill="#8a939c">int</text>
+<text x="112" y="392" text-anchor="end" fill="#1b1f23">1</text>
+<text x="112" y="422" text-anchor="end" fill="#1b1f23">2</text>
+<text x="112" y="452" text-anchor="end" fill="#1b1f23">3</text>
+<text x="112" y="482" text-anchor="end" fill="#1b1f23">4</text>
+<text x="112" y="512" text-anchor="end" fill="#1b1f23">5</text>
+<text x="112" y="542" text-anchor="end" fill="#1b1f23">6</text>
+<text x="112" y="572" text-anchor="end" fill="#1b1f23">7</text>
+<text x="112" y="602" text-anchor="end" fill="#1b1f23">8</text>
+<text x="112" y="632" text-anchor="end" fill="#1b1f23">9</text>
+<text x="112" y="662" text-anchor="end" fill="#1f5f99">10</text>
+<text x="112" y="692" text-anchor="end" fill="#1f5f99">11</text>
+<text x="112" y="722" text-anchor="end" fill="#1f5f99">12</text>
+<text x="138" y="345" text-anchor="start" font-weight="700" fill="#1b1f23">model</text>
+<text x="138" y="363" text-anchor="start" font-size="11" fill="#8a939c">string</text>
+<text x="138" y="392" text-anchor="start" fill="#1b1f23">Tour 3</text>
+<text x="138" y="422" text-anchor="start" fill="#1b1f23">Tour 3</text>
+<text x="138" y="452" text-anchor="start" fill="#1b1f23">Tour 3</text>
+<text x="138" y="482" text-anchor="start" fill="#1b1f23">Urban S</text>
+<text x="138" y="512" text-anchor="start" fill="#1b1f23">Urban S</text>
+<text x="138" y="542" text-anchor="start" fill="#1b1f23">Volt E1</text>
+<text x="138" y="572" text-anchor="start" fill="#1b1f23">Volt E1</text>
+<text x="138" y="602" text-anchor="start" fill="#1b1f23">Volt E2</text>
+<text x="138" y="632" text-anchor="start" fill="#1b1f23">Volt E2</text>
+<text x="138" y="662" text-anchor="start" fill="#1f5f99">Cargo L</text>
+<text x="138" y="692" text-anchor="start" fill="#1f5f99">Cargo L</text>
+<text x="138" y="722" text-anchor="start" fill="#1f5f99">Volt E2</text>
+<text x="340" y="345" text-anchor="end" font-weight="700" fill="#1b1f23">purchase_price</text>
+<text x="340" y="363" text-anchor="end" font-size="11" fill="#8a939c">decimal</text>
+<text x="340" y="392" text-anchor="end" fill="#1b1f23">890.00</text>
+<text x="340" y="422" text-anchor="end" fill="#1b1f23">890.00</text>
+<text x="340" y="452" text-anchor="end" fill="#1b1f23">940.00</text>
+<text x="340" y="482" text-anchor="end" fill="#1b1f23">1120.00</text>
+<text x="340" y="512" text-anchor="end" fill="#1b1f23">1150.00</text>
+<text x="340" y="542" text-anchor="end" fill="#1b1f23">3400.00</text>
+<text x="340" y="572" text-anchor="end" fill="#1b1f23">3250.00</text>
+<text x="340" y="602" text-anchor="end" fill="#1b1f23">3890.00</text>
+<text x="340" y="632" text-anchor="end" fill="#1b1f23">3890.00</text>
+<text x="340" y="662" text-anchor="end" fill="#1f5f99">5600.00</text>
+<text x="340" y="692" text-anchor="end" fill="#1f5f99">5600.00</text>
+<text x="340" y="722" text-anchor="end" fill="#1f5f99">3990.00</text>
+<line x1="40" x2="353" y1="372" y2="372" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="402" y2="402" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="432" y2="432" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="462" y2="462" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="492" y2="492" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="522" y2="522" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="552" y2="552" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="582" y2="582" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="612" y2="612" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="642" y2="642" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="672" y2="672" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="702" y2="702" stroke="#d9dee3"/>
+<line x1="40" x2="353" y1="732" y2="732" stroke="#d9dee3"/>
+<rect x="463.20000000000005" y="326" width="313" height="46" fill="#e3f0fb"/>
+<text x="535" y="345" text-anchor="end" font-weight="700" fill="#1b1f23">bike_id</text>
+<text x="535" y="363" text-anchor="end" font-size="11" fill="#8a939c">int</text>
+<text x="535" y="392" text-anchor="end" fill="#1b1f23">10</text>
+<text x="535" y="422" text-anchor="end" fill="#1b1f23">11</text>
+<text x="535" y="452" text-anchor="end" fill="#1b1f23">12</text>
+<text x="561" y="345" text-anchor="start" font-weight="700" fill="#1b1f23">model</text>
+<text x="561" y="363" text-anchor="start" font-size="11" fill="#8a939c">string</text>
+<text x="561" y="392" text-anchor="start" fill="#1b1f23">Cargo L</text>
+<text x="561" y="422" text-anchor="start" fill="#1b1f23">Cargo L</text>
+<text x="561" y="452" text-anchor="start" fill="#1b1f23">Volt E2</text>
+<text x="763" y="345" text-anchor="end" font-weight="700" fill="#1b1f23">purchase_price</text>
+<text x="763" y="363" text-anchor="end" font-size="11" fill="#8a939c">decimal</text>
+<text x="763" y="392" text-anchor="end" fill="#1b1f23">5600.00</text>
+<text x="763" y="422" text-anchor="end" fill="#1b1f23">5600.00</text>
+<text x="763" y="452" text-anchor="end" fill="#1b1f23">3990.00</text>
+<line x1="463.20000000000005" x2="776" y1="372" y2="372" stroke="#d9dee3"/>
+<line x1="463.20000000000005" x2="776" y1="402" y2="402" stroke="#d9dee3"/>
+<line x1="463.20000000000005" x2="776" y1="432" y2="432" stroke="#d9dee3"/>
+<line x1="463.20000000000005" x2="776" y1="462" y2="462" stroke="#d9dee3"/>
+<path d="M375.20000000000005 529.0 h54" stroke="#1b1f23" stroke-width="2.5" fill="none"/><path d="M429.20000000000005 521.0 l14 8 l-14 8 z" fill="#1b1f23"/>
+</svg>
