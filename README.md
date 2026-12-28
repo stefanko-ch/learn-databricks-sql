@@ -49,7 +49,7 @@ Part 1 of the series shows every table and its odd rows.
 | 6 | [VALUES, TABLE and FROM first](https://stefanko-ch.medium.com/learn-databricks-sql-part-6-values-table-and-from-first-f21b577ebd93) | [`parts/06_values_table_from/`](parts/06_values_table_from/) |
 | 7 | [WHERE: filters, NULLs, and the traps](https://stefanko-ch.medium.com/learn-databricks-sql-part-7-where-filters-nulls-and-the-traps-dfc4e89dd543) | [`parts/07_where/`](parts/07_where/) |
 | 8 | [GROUP BY and HAVING](https://stefanko-ch.medium.com/learn-databricks-sql-part-8-group-by-and-having-45d4516f6967) | [`parts/08_group_by/`](parts/08_group_by/) |
-| 9 | [ORDER BY, LIMIT and OFFSET](https://stefanko.ch/p/databricks-sql-09-order-by/) | [`parts/09_order_by/`](parts/09_order_by/) |
+| 9 | [ORDER BY, LIMIT and OFFSET](https://stefanko-ch.medium.com/learn-databricks-sql-part-9-order-by-limit-and-offset-14f21fc9f207) | [`parts/09_order_by/`](parts/09_order_by/) |
 
 ## Exercises
 
