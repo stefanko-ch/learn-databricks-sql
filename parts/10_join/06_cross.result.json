@@ -1,0 +1,235 @@
+{
+ "file": "06_cross.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT count(*) AS rows\nFROM bikes\nCROSS JOIN stations",
+   "columns": [
+    {
+     "name": "rows",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     72
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT count(*) AS rows\nFROM bikes\nJOIN stations",
+   "columns": [
+    {
+     "name": "rows",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     72
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT count(*) AS rows\nFROM bikes\nLEFT JOIN stations",
+   "columns": [
+    {
+     "name": "rows",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     72
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT count(*) AS rows\nFROM\n  bikes,\n  stations",
+   "columns": [
+    {
+     "name": "rows",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     72
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  s.name,\n  b.bike_type,\n  count(*) AS bikes\nFROM stations AS s\nJOIN bikes AS b\n  ON s.station_id = b.home_station_id\nGROUP BY\n  s.name,\n  b.bike_type\nORDER BY\n  s.name,\n  b.bike_type",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "Allmend",
+     "cargo",
+     1
+    ],
+    [
+     "Allmend",
+     "city",
+     1
+    ],
+    [
+     "Bahnhof",
+     "city",
+     2
+    ],
+    [
+     "Bahnhof",
+     "e-bike",
+     1
+    ],
+    [
+     "Kantonsspital",
+     "e-bike",
+     1
+    ],
+    [
+     "Schwanenplatz",
+     "city",
+     2
+    ],
+    [
+     "Verkehrshaus",
+     "e-bike",
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  s.name,\n  t.bike_type,\n  count(b.bike_id) AS bikes\nFROM stations AS s\nCROSS JOIN (SELECT DISTINCT bike_type FROM bikes) AS t\nLEFT JOIN bikes AS b\n  ON s.station_id = b.home_station_id\n  AND t.bike_type = b.bike_type\nGROUP BY\n  s.name,\n  t.bike_type\nORDER BY\n  s.name,\n  t.bike_type",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "Allmend",
+     "cargo",
+     1
+    ],
+    [
+     "Allmend",
+     "city",
+     1
+    ],
+    [
+     "Allmend",
+     "e-bike",
+     0
+    ],
+    [
+     "Bahnhof",
+     "cargo",
+     0
+    ],
+    [
+     "Bahnhof",
+     "city",
+     2
+    ],
+    [
+     "Bahnhof",
+     "e-bike",
+     1
+    ],
+    [
+     "Kantonsspital",
+     "cargo",
+     0
+    ],
+    [
+     "Kantonsspital",
+     "city",
+     0
+    ],
+    [
+     "Kantonsspital",
+     "e-bike",
+     1
+    ],
+    [
+     "Littau",
+     "cargo",
+     0
+    ],
+    [
+     "Littau",
+     "city",
+     0
+    ],
+    [
+     "Littau",
+     "e-bike",
+     0
+    ],
+    [
+     "Schwanenplatz",
+     "cargo",
+     0
+    ],
+    [
+     "Schwanenplatz",
+     "city",
+     2
+    ],
+    [
+     "Schwanenplatz",
+     "e-bike",
+     0
+    ],
+    [
+     "Verkehrshaus",
+     "cargo",
+     0
+    ],
+    [
+     "Verkehrshaus",
+     "city",
+     0
+    ],
+    [
+     "Verkehrshaus",
+     "e-bike",
+     3
+    ]
+   ]
+  }
+ ]
+}

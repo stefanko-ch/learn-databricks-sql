@@ -1,0 +1,543 @@
+{
+ "file": "01_types.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  model,\n  home_station_id\nFROM bikes",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "home_station_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     1
+    ],
+    [
+     2,
+     "Tour 3",
+     2
+    ],
+    [
+     3,
+     "Tour 3",
+     1
+    ],
+    [
+     4,
+     "Urban S",
+     4
+    ],
+    [
+     5,
+     "Urban S",
+     2
+    ],
+    [
+     6,
+     "Volt E1",
+     3
+    ],
+    [
+     7,
+     "Volt E1",
+     1
+    ],
+    [
+     8,
+     "Volt E2",
+     3
+    ],
+    [
+     9,
+     "Volt E2",
+     5
+    ],
+    [
+     10,
+     "Cargo L",
+     4
+    ],
+    [
+     11,
+     "Cargo L",
+     null
+    ],
+    [
+     12,
+     "Volt E2",
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  station_id,\n  name\nFROM stations",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Bahnhof"
+    ],
+    [
+     2,
+     "Schwanenplatz"
+    ],
+    [
+     3,
+     "Verkehrshaus"
+    ],
+    [
+     4,
+     "Allmend"
+    ],
+    [
+     5,
+     "Kantonsspital"
+    ],
+    [
+     6,
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b.bike_id,\n  b.model,\n  s.name AS station\nFROM bikes AS b\nJOIN stations AS s\n  ON b.home_station_id = s.station_id\nORDER BY b.bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "station",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     2,
+     "Tour 3",
+     "Schwanenplatz"
+    ],
+    [
+     3,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     4,
+     "Urban S",
+     "Allmend"
+    ],
+    [
+     5,
+     "Urban S",
+     "Schwanenplatz"
+    ],
+    [
+     6,
+     "Volt E1",
+     "Verkehrshaus"
+    ],
+    [
+     7,
+     "Volt E1",
+     "Bahnhof"
+    ],
+    [
+     8,
+     "Volt E2",
+     "Verkehrshaus"
+    ],
+    [
+     9,
+     "Volt E2",
+     "Kantonsspital"
+    ],
+    [
+     10,
+     "Cargo L",
+     "Allmend"
+    ],
+    [
+     12,
+     "Volt E2",
+     "Verkehrshaus"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b.bike_id,\n  b.model,\n  s.name AS station\nFROM bikes AS b\nLEFT JOIN stations AS s\n  ON b.home_station_id = s.station_id\nORDER BY b.bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "station",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     2,
+     "Tour 3",
+     "Schwanenplatz"
+    ],
+    [
+     3,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     4,
+     "Urban S",
+     "Allmend"
+    ],
+    [
+     5,
+     "Urban S",
+     "Schwanenplatz"
+    ],
+    [
+     6,
+     "Volt E1",
+     "Verkehrshaus"
+    ],
+    [
+     7,
+     "Volt E1",
+     "Bahnhof"
+    ],
+    [
+     8,
+     "Volt E2",
+     "Verkehrshaus"
+    ],
+    [
+     9,
+     "Volt E2",
+     "Kantonsspital"
+    ],
+    [
+     10,
+     "Cargo L",
+     "Allmend"
+    ],
+    [
+     11,
+     "Cargo L",
+     null
+    ],
+    [
+     12,
+     "Volt E2",
+     "Verkehrshaus"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b.bike_id,\n  b.model,\n  s.name AS station\nFROM bikes AS b\nRIGHT JOIN stations AS s\n  ON b.home_station_id = s.station_id\nORDER BY\n  s.station_id,\n  b.bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "station",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     3,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     7,
+     "Volt E1",
+     "Bahnhof"
+    ],
+    [
+     2,
+     "Tour 3",
+     "Schwanenplatz"
+    ],
+    [
+     5,
+     "Urban S",
+     "Schwanenplatz"
+    ],
+    [
+     6,
+     "Volt E1",
+     "Verkehrshaus"
+    ],
+    [
+     8,
+     "Volt E2",
+     "Verkehrshaus"
+    ],
+    [
+     12,
+     "Volt E2",
+     "Verkehrshaus"
+    ],
+    [
+     4,
+     "Urban S",
+     "Allmend"
+    ],
+    [
+     10,
+     "Cargo L",
+     "Allmend"
+    ],
+    [
+     9,
+     "Volt E2",
+     "Kantonsspital"
+    ],
+    [
+     null,
+     null,
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b.bike_id,\n  b.model,\n  s.name AS station\nFROM stations AS s\nLEFT JOIN bikes AS b\n  ON b.home_station_id = s.station_id\nORDER BY\n  s.station_id,\n  b.bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "station",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     3,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     7,
+     "Volt E1",
+     "Bahnhof"
+    ],
+    [
+     2,
+     "Tour 3",
+     "Schwanenplatz"
+    ],
+    [
+     5,
+     "Urban S",
+     "Schwanenplatz"
+    ],
+    [
+     6,
+     "Volt E1",
+     "Verkehrshaus"
+    ],
+    [
+     8,
+     "Volt E2",
+     "Verkehrshaus"
+    ],
+    [
+     12,
+     "Volt E2",
+     "Verkehrshaus"
+    ],
+    [
+     4,
+     "Urban S",
+     "Allmend"
+    ],
+    [
+     10,
+     "Cargo L",
+     "Allmend"
+    ],
+    [
+     9,
+     "Volt E2",
+     "Kantonsspital"
+    ],
+    [
+     null,
+     null,
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b.bike_id,\n  b.model,\n  s.name AS station\nFROM bikes AS b\nFULL JOIN stations AS s\n  ON b.home_station_id = s.station_id\nORDER BY\n  s.station_id NULLS LAST,\n  b.bike_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "station",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     3,
+     "Tour 3",
+     "Bahnhof"
+    ],
+    [
+     7,
+     "Volt E1",
+     "Bahnhof"
+    ],
+    [
+     2,
+     "Tour 3",
+     "Schwanenplatz"
+    ],
+    [
+     5,
+     "Urban S",
+     "Schwanenplatz"
+    ],
+    [
+     6,
+     "Volt E1",
+     "Verkehrshaus"
+    ],
+    [
+     8,
+     "Volt E2",
+     "Verkehrshaus"
+    ],
+    [
+     12,
+     "Volt E2",
+     "Verkehrshaus"
+    ],
+    [
+     4,
+     "Urban S",
+     "Allmend"
+    ],
+    [
+     10,
+     "Cargo L",
+     "Allmend"
+    ],
+    [
+     9,
+     "Volt E2",
+     "Kantonsspital"
+    ],
+    [
+     null,
+     null,
+     "Littau"
+    ],
+    [
+     11,
+     "Cargo L",
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  rental_id,\n  customer_id,\n  last_name\nFROM rentals\nJOIN customers\n  ON rentals.customer_id = customers.customer_id",
+   "error": {
+    "class": "AMBIGUOUS_REFERENCE",
+    "message": "[AMBIGUOUS_REFERENCE] Reference `customer_id` is ambiguous, could be: [`sql_playground`.`velo`.`customers`.`customer_id`, `sql_playground`.`velo`.`rentals`.`customer_id`]. SQLSTATE: 42704; line 3 pos 2"
+   }
+  },
+  {
+   "sql": "SELECT bikes.model\nFROM bikes AS b\nJOIN stations AS s\n  ON b.home_station_id = s.station_id",
+   "error": {
+    "class": "UNRESOLVED_COLUMN.WITH_SUGGESTION",
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `bikes`.`model` cannot be resolved. Did you mean one of the following? [`b`.`model`, `s`.`name`, `b`.`status`, `b`.`bike_id`, `b`.`bike_type`]. SQLSTATE: 42703; line 1 pos 7"
+   }
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "file": "05_criteria.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  model,\n  count(rental_id) AS rentals\nFROM bikes\nLEFT JOIN rentals\n  USING (bike_id)\nGROUP BY\n  bike_id,\n  model\nORDER BY\n  rentals DESC,\n  bike_id\nLIMIT 3",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Tour 3",
+     4
+    ],
+    [
+     2,
+     "Tour 3",
+     4
+    ],
+    [
+     6,
+     "Volt E1",
+     4
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT *\nFROM VALUES (1, 'Luca') AS c(customer_id, first_name)\nJOIN VALUES (1, 2.50) AS r(customer_id, price_chf)\n  ON c.customer_id = r.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "first_name",
+     "type": "string"
+    },
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Luca",
+     1,
+     "2.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT *\nFROM VALUES (1, 'Luca') AS c(customer_id, first_name)\nJOIN VALUES (1, 2.50) AS r(customer_id, price_chf)\n  USING (customer_id)",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "first_name",
+     "type": "string"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Luca",
+     "2.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT *\nFROM bikes\nJOIN stations\n  USING (station_id)",
+   "error": {
+    "class": "UNRESOLVED_USING_COLUMN_FOR_JOIN",
+    "message": "[UNRESOLVED_USING_COLUMN_FOR_JOIN] USING column `station_id` cannot be resolved on the left side of the join. The left-side columns: [`bike_id`, `bike_type`, `home_station_id`, `model`, `purchase_price`, `purchased_on`, `status`]. SQLSTATE: 42703"
+   }
+  },
+  {
+   "sql": "SELECT count(*) AS rows\nFROM rentals\nNATURAL JOIN bikes",
+   "columns": [
+    {
+     "name": "rows",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     30
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT count(*) AS rows\nFROM bikes\nNATURAL JOIN stations",
+   "columns": [
+    {
+     "name": "rows",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     72
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  l.label,\n  count(*) AS rentals\nFROM rentals AS r\nJOIN VALUES\n  ('card', 'Card'),\n  ('twint', 'TWINT'),\n  ('invoice', 'Invoice'),\n  (NULL, 'No payment method') AS l(payment_method, label)\n  ON r.payment_method = l.payment_method\nGROUP BY l.label\nORDER BY rentals DESC",
+   "columns": [
+    {
+     "name": "label",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "Card",
+     15
+    ],
+    [
+     "TWINT",
+     10
+    ],
+    [
+     "Invoice",
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  l.label,\n  count(*) AS rentals\nFROM rentals AS r\nJOIN VALUES\n  ('card', 'Card'),\n  ('twint', 'TWINT'),\n  ('invoice', 'Invoice'),\n  (NULL, 'No payment method') AS l(payment_method, label)\n  ON r.payment_method <=> l.payment_method\nGROUP BY l.label\nORDER BY rentals DESC",
+   "columns": [
+    {
+     "name": "label",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "Card",
+     15
+    ],
+    [
+     "TWINT",
+     10
+    ],
+    [
+     "Invoice",
+     3
+    ],
+    [
+     "No payment method",
+     2
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT count(*) AS rows\nFROM bikes\nJOIN stations\n  ON 1",
+   "error": {
+    "class": "JOIN_CONDITION_IS_NOT_BOOLEAN_TYPE",
+    "message": "[JOIN_CONDITION_IS_NOT_BOOLEAN_TYPE] The join condition \"1\" has the invalid type \"INT\", expected \"BOOLEAN\". SQLSTATE: 42K0E; line 3 pos 0"
+   }
+  },
+  {
+   "sql": "SELECT\n  customer_id,\n  c.last_name,\n  r.rental_id\nFROM customers AS c\nFULL JOIN rentals AS r\n  USING (customer_id)\nWHERE c.customer_id IS NULL\n  OR r.customer_id IS NULL\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    },
+    {
+     "name": "rental_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     10,
+     "Baumann",
+     null
+    ],
+    [
+     99,
+     null,
+     16
+    ]
+   ]
+  }
+ ]
+}

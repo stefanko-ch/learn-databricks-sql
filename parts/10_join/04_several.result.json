@@ -1,0 +1,250 @@
+{
+ "file": "04_several.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  r.rental_id,\n  c.last_name,\n  start_station.name AS from_station,\n  end_station.name AS to_station\nFROM rentals AS r\nJOIN customers AS c\n  ON r.customer_id = c.customer_id\nJOIN stations AS start_station\n  ON r.start_station_id = start_station.station_id\nJOIN stations AS end_station\n  ON r.end_station_id = end_station.station_id\nWHERE r.rental_id >= 27\nORDER BY r.rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    },
+    {
+     "name": "from_station",
+     "type": "string"
+    },
+    {
+     "name": "to_station",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     27,
+     "Fischer",
+     "Allmend",
+     "Allmend"
+    ],
+    [
+     28,
+     "Stadtkurier GmbH",
+     "Allmend",
+     "Bahnhof"
+    ],
+    [
+     29,
+     "Brunner",
+     "Schwanenplatz",
+     "Bahnhof"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  r.rental_id,\n  c.last_name,\n  start_station.name AS from_station,\n  end_station.name AS to_station\nFROM rentals AS r\nJOIN customers AS c\n  ON r.customer_id = c.customer_id\nJOIN stations AS start_station\n  ON r.start_station_id = start_station.station_id\nLEFT JOIN stations AS end_station\n  ON r.end_station_id = end_station.station_id\nWHERE r.rental_id >= 27\nORDER BY r.rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    },
+    {
+     "name": "from_station",
+     "type": "string"
+    },
+    {
+     "name": "to_station",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     27,
+     "Fischer",
+     "Allmend",
+     "Allmend"
+    ],
+    [
+     28,
+     "Stadtkurier GmbH",
+     "Allmend",
+     "Bahnhof"
+    ],
+    [
+     29,
+     "Brunner",
+     "Schwanenplatz",
+     "Bahnhof"
+    ],
+    [
+     30,
+     "Weber",
+     "Kantonsspital",
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.last_name,\n  count(r.rental_id) AS rentals\nFROM customers AS c\nLEFT JOIN rentals AS r\n  ON c.customer_id = r.customer_id\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE c.customer_id >= 8\nGROUP BY\n  c.customer_id,\n  c.last_name\nORDER BY c.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     8,
+     "Stadtkurier GmbH",
+     3
+    ],
+    [
+     9,
+     "MEIER",
+     2
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.last_name,\n  count(r.rental_id) AS rentals\nFROM customers AS c\nLEFT JOIN rentals AS r\n  ON c.customer_id = r.customer_id\nLEFT JOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE c.customer_id >= 8\nGROUP BY\n  c.customer_id,\n  c.last_name\nORDER BY c.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     8,
+     "Stadtkurier GmbH",
+     3
+    ],
+    [
+     9,
+     "MEIER",
+     2
+    ],
+    [
+     10,
+     "Baumann",
+     0
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b1.bike_id AS bike,\n  b2.bike_id AS other_bike,\n  b1.purchase_price\nFROM bikes AS b1\nJOIN bikes AS b2\n  ON b1.purchase_price = b2.purchase_price\n  AND b1.bike_id < b2.bike_id\nORDER BY bike",
+   "columns": [
+    {
+     "name": "bike",
+     "type": "int"
+    },
+    {
+     "name": "other_bike",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     2,
+     "890.00"
+    ],
+    [
+     8,
+     9,
+     "3890.00"
+    ],
+    [
+     10,
+     11,
+     "5600.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b1.bike_id AS bike,\n  b2.bike_id AS other_bike,\n  b1.purchase_price\nFROM bikes AS b1\nJOIN bikes AS b2\n  ON b1.purchase_price = b2.purchase_price\n  AND b1.bike_id <> b2.bike_id\nORDER BY bike",
+   "columns": [
+    {
+     "name": "bike",
+     "type": "int"
+    },
+    {
+     "name": "other_bike",
+     "type": "int"
+    },
+    {
+     "name": "purchase_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     2,
+     "890.00"
+    ],
+    [
+     2,
+     1,
+     "890.00"
+    ],
+    [
+     8,
+     9,
+     "3890.00"
+    ],
+    [
+     9,
+     8,
+     "3890.00"
+    ],
+    [
+     10,
+     11,
+     "5600.00"
+    ],
+    [
+     11,
+     10,
+     "5600.00"
+    ]
+   ]
+  }
+ ]
+}
