@@ -1,0 +1,162 @@
+{
+ "file": "04_price.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  valid_from,\n  unlock_fee,\n  price_per_30_min\nFROM price_changes\nWHERE bike_type = 'city'\nORDER BY valid_from",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "city",
+     "2026-01-01",
+     "1.00",
+     "1.50"
+    ],
+    [
+     "city",
+     "2026-03-28",
+     "1.00",
+     "2.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  r.rental_id,\n  b.bike_type,\n  cast(r.started_at AS DATE) AS started_on,\n  p.valid_from,\n  p.unlock_fee,\n  p.price_per_30_min\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nJOIN LATERAL (\n  SELECT\n    valid_from,\n    unlock_fee,\n    price_per_30_min\n  FROM price_changes\n  WHERE bike_type = b.bike_type\n    AND valid_from <= cast(r.started_at AS DATE)\n  ORDER BY valid_from DESC\n  LIMIT 1\n) AS p\nWHERE r.rental_id BETWEEN 17 AND 20\nORDER BY r.rental_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "started_on",
+     "type": "date"
+    },
+    {
+     "name": "valid_from",
+     "type": "date"
+    },
+    {
+     "name": "unlock_fee",
+     "type": "decimal"
+    },
+    {
+     "name": "price_per_30_min",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     17,
+     "e-bike",
+     "2026-03-27",
+     "2026-01-01",
+     "1.50",
+     "3.00"
+    ],
+    [
+     18,
+     "city",
+     "2026-03-27",
+     "2026-01-01",
+     "1.00",
+     "1.50"
+    ],
+    [
+     19,
+     "cargo",
+     "2026-03-28",
+     "2026-03-28",
+     "2.00",
+     "4.50"
+    ],
+    [
+     20,
+     "e-bike",
+     "2026-03-28",
+     "2026-03-28",
+     "2.00",
+     "3.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  count(*) AS rows,\n  sum(r.price_chf) AS revenue\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nJOIN LATERAL (\n  SELECT valid_from\n  FROM price_changes\n  WHERE bike_type = b.bike_type\n    AND valid_from <= cast(r.started_at AS DATE)\n  ORDER BY valid_from DESC\n  LIMIT 1\n) AS p",
+   "columns": [
+    {
+     "name": "rows",
+     "type": "bigint"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     30,
+     "177.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  r.rental_id,\n  r.price_chf,\n  m.minutes,\n  p.unlock_fee + ceil(m.minutes / 30) * p.price_per_30_min AS calculated\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nJOIN LATERAL (\n  SELECT timestampdiff(MINUTE, r.started_at, r.ended_at) AS minutes\n) AS m\nJOIN LATERAL (\n  SELECT\n    unlock_fee,\n    price_per_30_min\n  FROM price_changes\n  WHERE bike_type = b.bike_type\n    AND valid_from <= cast(r.started_at AS DATE)\n  ORDER BY valid_from DESC\n  LIMIT 1\n) AS p\nWHERE NOT r.price_chf <=> p.unlock_fee + ceil(m.minutes / 30) * p.price_per_30_min",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    },
+    {
+     "name": "minutes",
+     "type": "bigint"
+    },
+    {
+     "name": "calculated",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     21,
+     "0.00",
+     15,
+     "3.00"
+    ]
+   ]
+  }
+ ]
+}

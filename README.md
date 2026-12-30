@@ -51,6 +51,7 @@ Part 1 of the series shows every table and its odd rows.
 | 8 | [GROUP BY and HAVING](https://stefanko-ch.medium.com/learn-databricks-sql-part-8-group-by-and-having-45d4516f6967) | [`parts/08_group_by/`](parts/08_group_by/) |
 | 9 | [ORDER BY, LIMIT and OFFSET](https://stefanko-ch.medium.com/learn-databricks-sql-part-9-order-by-limit-and-offset-14f21fc9f207) | [`parts/09_order_by/`](parts/09_order_by/) |
 | 10 | [JOIN: inner, left, right, full, cross](https://stefanko-ch.medium.com/learn-databricks-sql-part-10-join-inner-left-right-full-cross-a9fa6ae76320) | [`parts/10_join/`](parts/10_join/) |
+| 11 | [SEMI JOIN, ANTI JOIN and LATERAL](https://stefanko.ch/p/databricks-sql-11-semi-anti-lateral/) | [`parts/11_semi_anti_lateral/`](parts/11_semi_anti_lateral/) |
 
 ## Exercises
 

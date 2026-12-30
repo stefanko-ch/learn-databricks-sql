@@ -1,0 +1,201 @@
+{
+ "file": "02_anti.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.last_name\nFROM customers AS c\nLEFT ANTI JOIN rentals AS r\n  ON c.customer_id = r.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     10,
+     "Baumann"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  r.rental_id,\n  r.customer_id\nFROM rentals AS r\nLEFT ANTI JOIN customers AS c\n  ON r.customer_id = c.customer_id",
+   "columns": [
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     16,
+     99
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.last_name\nFROM customers AS c\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM rentals AS r\n  WHERE r.customer_id = c.customer_id\n)",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     10,
+     "Baumann"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  c.customer_id,\n  c.last_name\nFROM customers AS c\nLEFT ANTI JOIN rentals AS r\n  ON c.customer_id = r.customer_id\n  AND r.payment_method = 'twint'\nORDER BY c.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "last_name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     "Keller"
+    ],
+    [
+     3,
+     "Weber"
+    ],
+    [
+     4,
+     "Meier"
+    ],
+    [
+     7,
+     "Brunner"
+    ],
+    [
+     8,
+     "Stadtkurier GmbH"
+    ],
+    [
+     9,
+     "MEIER"
+    ],
+    [
+     10,
+     "Baumann"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  s.station_id,\n  s.name\nFROM stations AS s\nLEFT ANTI JOIN bikes AS b\n  ON s.station_id = b.home_station_id",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     6,
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  station_id,\n  name\nFROM stations\nWHERE station_id NOT IN (\n  SELECT home_station_id\n  FROM bikes\n)",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  station_id,\n  name\nFROM stations\nWHERE station_id NOT IN (\n  SELECT home_station_id\n  FROM bikes\n  WHERE home_station_id IS NOT NULL\n)",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    }
+   ],
+   "rows": [
+    [
+     6,
+     "Littau"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  b.bike_id,\n  b.home_station_id\nFROM bikes AS b\nLEFT ANTI JOIN stations AS s\n  ON b.home_station_id = s.station_id",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "home_station_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     11,
+     null
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_id,\n  home_station_id\nFROM bikes\nWHERE home_station_id NOT IN (\n  SELECT station_id\n  FROM stations\n)",
+   "columns": [
+    {
+     "name": "bike_id",
+     "type": "int"
+    },
+    {
+     "name": "home_station_id",
+     "type": "int"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}
