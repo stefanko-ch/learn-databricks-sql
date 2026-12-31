@@ -1,0 +1,136 @@
+{
+ "file": "04_totals.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  s.name,\n  count(*) AS rentals,\n  count(DISTINCT r.customer_id) AS customers,\n  round(avg(r.price_chf), 2) AS average_price\nFROM rentals AS r\nJOIN stations AS s\n  ON r.start_station_id = s.station_id\nGROUP BY ROLLUP (s.name)\nORDER BY s.name NULLS LAST",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "customers",
+     "type": "bigint"
+    },
+    {
+     "name": "average_price",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "Allmend",
+     6,
+     2,
+     "9.58"
+    ],
+    [
+     "Bahnhof",
+     10,
+     4,
+     "2.90"
+    ],
+    [
+     "Kantonsspital",
+     4,
+     2,
+     "7.17"
+    ],
+    [
+     "Schwanenplatz",
+     5,
+     3,
+     "9.10"
+    ],
+    [
+     "Verkehrshaus",
+     5,
+     2,
+     "4.80"
+    ],
+    [
+     null,
+     30,
+     10,
+     "6.12"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT sum(bikes) AS bikes\nFROM (\n  SELECT\n    bike_type,\n    count(*) AS bikes\n  FROM bikes\n  GROUP BY ROLLUP (bike_type)\n)",
+   "columns": [
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     24
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  count(*) AS bikes\nFROM bikes\nWHERE purchase_price > 10000\nGROUP BY ROLLUP (bike_type)",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT count(*) AS bikes\nFROM bikes\nWHERE purchase_price > 10000",
+   "columns": [
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  count(*) AS bikes\nFROM bikes\nGROUP BY ROLLUP (bike_type)\nHAVING count(*) < 5",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     2
+    ]
+   ]
+  }
+ ]
+}

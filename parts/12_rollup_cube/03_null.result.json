@@ -1,0 +1,331 @@
+{
+ "file": "03_null.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  payment_method,\n  count(*) AS rentals,\n  sum(price_chf) AS revenue\nFROM rentals\nGROUP BY ROLLUP (payment_method)\nORDER BY payment_method",
+   "columns": [
+    {
+     "name": "payment_method",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     null,
+     2,
+     "0.00"
+    ],
+    [
+     null,
+     30,
+     "177.50"
+    ],
+    [
+     "card",
+     15,
+     "89.00"
+    ],
+    [
+     "invoice",
+     3,
+     "18.50"
+    ],
+    [
+     "twint",
+     10,
+     "70.00"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  coalesce(payment_method, 'Total') AS payment,\n  count(*) AS rentals\nFROM rentals\nGROUP BY ROLLUP (payment_method)\nORDER BY rentals",
+   "columns": [
+    {
+     "name": "payment",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "Total",
+     2
+    ],
+    [
+     "invoice",
+     3
+    ],
+    [
+     "twint",
+     10
+    ],
+    [
+     "card",
+     15
+    ],
+    [
+     "Total",
+     30
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  payment_method,\n  grouping(payment_method) AS is_total,\n  count(*) AS rentals\nFROM rentals\nGROUP BY ROLLUP (payment_method)\nORDER BY\n  is_total,\n  payment_method",
+   "columns": [
+    {
+     "name": "payment_method",
+     "type": "string"
+    },
+    {
+     "name": "is_total",
+     "type": "tinyint"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     null,
+     0,
+     2
+    ],
+    [
+     "card",
+     0,
+     15
+    ],
+    [
+     "invoice",
+     0,
+     3
+    ],
+    [
+     "twint",
+     0,
+     10
+    ],
+    [
+     null,
+     1,
+     30
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  CASE\n    WHEN grouping(payment_method) = 1 THEN 'Total'\n    ELSE coalesce(payment_method, 'No payment method')\n  END AS payment,\n  count(*) AS rentals,\n  sum(price_chf) AS revenue\nFROM rentals\nGROUP BY ROLLUP (payment_method)\nORDER BY\n  grouping(payment_method),\n  payment",
+   "columns": [
+    {
+     "name": "payment",
+     "type": "string"
+    },
+    {
+     "name": "rentals",
+     "type": "bigint"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     "No payment method",
+     2,
+     "0.00"
+    ],
+    [
+     "card",
+     15,
+     "89.00"
+    ],
+    [
+     "invoice",
+     3,
+     "18.50"
+    ],
+    [
+     "twint",
+     10,
+     "70.00"
+    ],
+    [
+     "Total",
+     30,
+     "177.50"
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  CASE\n    WHEN grouping(payment_method) = 1 THEN 'Total'\n    ELSE coalesce(payment_method, 'No payment method')\n  END AS payment_method,\n  count(*) AS rentals\nFROM rentals\nGROUP BY ROLLUP (payment_method)\nORDER BY grouping(payment_method)",
+   "error": {
+    "class": "GROUPING_COLUMN_MISMATCH",
+    "message": "[GROUPING_COLUMN_MISMATCH] Column of grouping (payment_method#27910) can't be found in grouping columns payment_method#27952. SQLSTATE: 42803"
+   }
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  status,\n  grouping_id(bike_type, status) AS level,\n  count(*) AS bikes\nFROM bikes\nGROUP BY CUBE (bike_type, status)\nORDER BY\n  level,\n  bike_type,\n  status",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "status",
+     "type": "string"
+    },
+    {
+     "name": "level",
+     "type": "bigint"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     "active",
+     0,
+     1
+    ],
+    [
+     "cargo",
+     "maintenance",
+     0,
+     1
+    ],
+    [
+     "city",
+     "active",
+     0,
+     5
+    ],
+    [
+     "e-bike",
+     "active",
+     0,
+     4
+    ],
+    [
+     "e-bike",
+     "retired",
+     0,
+     1
+    ],
+    [
+     "cargo",
+     null,
+     1,
+     2
+    ],
+    [
+     "city",
+     null,
+     1,
+     5
+    ],
+    [
+     "e-bike",
+     null,
+     1,
+     5
+    ],
+    [
+     null,
+     "active",
+     2,
+     10
+    ],
+    [
+     null,
+     "maintenance",
+     2,
+     1
+    ],
+    [
+     null,
+     "retired",
+     2,
+     1
+    ],
+    [
+     null,
+     null,
+     3,
+     12
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  bike_type,\n  model,\n  count(*) AS bikes\nFROM bikes\nGROUP BY ROLLUP (bike_type, model)\nHAVING grouping(model) = 1\nORDER BY bike_type NULLS LAST",
+   "columns": [
+    {
+     "name": "bike_type",
+     "type": "string"
+    },
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "bikes",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     "cargo",
+     null,
+     2
+    ],
+    [
+     "city",
+     null,
+     5
+    ],
+    [
+     "e-bike",
+     null,
+     5
+    ],
+    [
+     null,
+     null,
+     12
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  payment_method,\n  grouping(payment_method) AS is_total\nFROM rentals\nGROUP BY payment_method",
+   "error": {
+    "class": "UNSUPPORTED_GROUPING_EXPRESSION",
+    "message": "[UNSUPPORTED_GROUPING_EXPRESSION] grouping()/grouping_id() can only be used with GroupingSets/Cube/Rollup. SQLSTATE: 42K0E; line 3 pos 2"
+   }
+  }
+ ]
+}
