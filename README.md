@@ -53,6 +53,7 @@ Part 1 of the series shows every table and its odd rows.
 | 10 | [JOIN: inner, left, right, full, cross](https://stefanko-ch.medium.com/learn-databricks-sql-part-10-join-inner-left-right-full-cross-a9fa6ae76320) | [`parts/10_join/`](parts/10_join/) |
 | 11 | [SEMI JOIN, ANTI JOIN and LATERAL](https://stefanko-ch.medium.com/learn-databricks-sql-part-11-semi-join-anti-join-and-lateral-1d0fb9ea41e5) | [`parts/11_semi_anti_lateral/`](parts/11_semi_anti_lateral/) |
 | 12 | [ROLLUP, CUBE and GROUPING SETS](https://stefanko-ch.medium.com/learn-databricks-sql-part-12-rollup-cube-and-grouping-sets-a38b6642bab1) | [`parts/12_rollup_cube/`](parts/12_rollup_cube/) |
+| 13 | [UNION, INTERSECT and EXCEPT](https://stefanko.ch/p/databricks-sql-13-set-operators/) | [`parts/13_set_operators/`](parts/13_set_operators/) |
 
 ## Exercises
 

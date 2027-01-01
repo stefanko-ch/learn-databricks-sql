@@ -1,0 +1,259 @@
+{
+ "file": "01_union.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT DISTINCT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'cargo'\nORDER BY r.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     5
+    ],
+    [
+     7
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT DISTINCT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'e-bike'\nORDER BY r.customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'cargo'\nUNION\nSELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'e-bike'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'cargo'\nUNION ALL\nSELECT r.customer_id\nFROM rentals AS r\nJOIN bikes AS b\n  ON r.bike_id = b.bike_id\nWHERE b.bike_type = 'e-bike'\nORDER BY customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     8
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  started_at AS happened_at,\n  'leaves' AS event,\n  start_station_id AS station_id\nFROM rentals\nWHERE bike_id = 10\nUNION ALL\nSELECT\n  ended_at,\n  'arrives',\n  end_station_id\nFROM rentals\nWHERE bike_id = 10\nORDER BY happened_at",
+   "columns": [
+    {
+     "name": "happened_at",
+     "type": "timestamp"
+    },
+    {
+     "name": "event",
+     "type": "string"
+    },
+    {
+     "name": "station_id",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "2026-03-23 13:15:00",
+     "leaves",
+     4
+    ],
+    [
+     "2026-03-23 14:50:00",
+     "arrives",
+     4
+    ],
+    [
+     "2026-03-28 10:00:00",
+     "leaves",
+     2
+    ],
+    [
+     "2026-03-28 12:30:00",
+     "arrives",
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  station_id,\n  sum(change) AS difference\nFROM (\n  SELECT\n    start_station_id AS station_id,\n    -1 AS change\n  FROM rentals\n  UNION ALL\n  SELECT\n    end_station_id,\n    1\n  FROM rentals\n  WHERE end_station_id IS NOT NULL\n)\nGROUP BY station_id\nORDER BY station_id",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "difference",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     -2
+    ],
+    [
+     4,
+     -3
+    ],
+    [
+     5,
+     1
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  station_id,\n  sum(change) AS difference\nFROM (\n  SELECT\n    start_station_id AS station_id,\n    -1 AS change\n  FROM rentals\n  UNION\n  SELECT\n    end_station_id,\n    1\n  FROM rentals\n  WHERE end_station_id IS NOT NULL\n)\nGROUP BY station_id\nORDER BY station_id",
+   "columns": [
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "difference",
+     "type": "bigint"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ]
+   ]
+  }
+ ]
+}

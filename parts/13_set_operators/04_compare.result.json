@@ -1,0 +1,85 @@
+{
+ "file": "04_compare.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT\n  'table' AS only_in,\n  *\nFROM (\n  SELECT\n    station_id,\n    name,\n    capacity\n  FROM stations\n  EXCEPT\n  SELECT *\n  FROM VALUES\n    (1, 'Bahnhof', 24),\n    (2, 'Schwanenplatz', 16),\n    (3, 'Verkehrshaus', 20),\n    (4, 'Allmend', 14),\n    (5, 'Kantonsspital', 10),\n    (7, 'Tribschen', 8)\n    AS list(station_id, name, capacity)\n)\nUNION ALL\nSELECT\n  'list',\n  *\nFROM (\n  SELECT *\n  FROM VALUES\n    (1, 'Bahnhof', 24),\n    (2, 'Schwanenplatz', 16),\n    (3, 'Verkehrshaus', 20),\n    (4, 'Allmend', 14),\n    (5, 'Kantonsspital', 10),\n    (7, 'Tribschen', 8)\n    AS list(station_id, name, capacity)\n  EXCEPT\n  SELECT\n    station_id,\n    name,\n    capacity\n  FROM stations\n)\nORDER BY\n  station_id,\n  only_in DESC",
+   "columns": [
+    {
+     "name": "only_in",
+     "type": "string"
+    },
+    {
+     "name": "station_id",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "capacity",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    [
+     "table",
+     4,
+     "Allmend",
+     12
+    ],
+    [
+     "list",
+     4,
+     "Allmend",
+     14
+    ],
+    [
+     "table",
+     6,
+     "Littau",
+     null
+    ],
+    [
+     "list",
+     7,
+     "Tribschen",
+     8
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  'rentals' AS only_in,\n  *\nFROM (\n  SELECT\n    rental_id,\n    price_chf,\n    payment_method\n  FROM rentals\n  EXCEPT\n  SELECT\n    raw:rental_id::INT,\n    raw:price_chf::DECIMAL(6, 2),\n    raw:payment::STRING\n  FROM rentals_raw\n)\nUNION ALL\nSELECT\n  'rentals_raw',\n  *\nFROM (\n  SELECT\n    raw:rental_id::INT,\n    raw:price_chf::DECIMAL(6, 2),\n    raw:payment::STRING\n  FROM rentals_raw\n  EXCEPT\n  SELECT\n    rental_id,\n    price_chf,\n    payment_method\n  FROM rentals\n)\nORDER BY\n  rental_id,\n  only_in",
+   "columns": [
+    {
+     "name": "only_in",
+     "type": "string"
+    },
+    {
+     "name": "rental_id",
+     "type": "int"
+    },
+    {
+     "name": "price_chf",
+     "type": "decimal"
+    },
+    {
+     "name": "payment_method",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}
