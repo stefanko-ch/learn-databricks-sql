@@ -1,0 +1,72 @@
+{
+ "file": "03_from.sql",
+ "ran_on": "2026-12-27",
+ "statements": [
+  {
+   "sql": "USE sql_playground.velo",
+   "columns": [
+    {
+     "name": "Result",
+     "type": "string"
+    }
+   ],
+   "rows": []
+  },
+  {
+   "sql": "SELECT avg(count(*)) AS rentals_per_day\nFROM rentals\nGROUP BY to_date(started_at)",
+   "error": {
+    "class": "NESTED_AGGREGATE_FUNCTION",
+    "message": "[NESTED_AGGREGATE_FUNCTION] It is not allowed to use an aggregate function in the argument of another aggregate function. Please use the inner aggregate function in a sub-query. SQLSTATE: 42607; line 1 pos 11"
+   }
+  },
+  {
+   "sql": "SELECT round(avg(rentals), 2) AS rentals_per_day\nFROM (\n  SELECT\n    to_date(started_at) AS started_on,\n    count(*) AS rentals\n  FROM rentals\n  GROUP BY to_date(started_at)\n)",
+   "columns": [
+    {
+     "name": "rentals_per_day",
+     "type": "double"
+    }
+   ],
+   "rows": [
+    [
+     3.33
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT\n  customer_id,\n  revenue\nFROM (\n  SELECT\n    customer_id,\n    sum(price_chf) AS revenue\n  FROM rentals\n  GROUP BY customer_id\n)\nWHERE revenue > (\n  SELECT avg(revenue)\n  FROM (\n    SELECT\n      customer_id,\n      sum(price_chf) AS revenue\n    FROM rentals\n    GROUP BY customer_id\n  )\n)\nORDER BY\n  revenue DESC,\n  customer_id",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "int"
+    },
+    {
+     "name": "revenue",
+     "type": "decimal"
+    }
+   ],
+   "rows": [
+    [
+     5,
+     "39.00"
+    ],
+    [
+     7,
+     "39.00"
+    ],
+    [
+     3,
+     "21.00"
+    ],
+    [
+     2,
+     "19.00"
+    ],
+    [
+     8,
+     "18.50"
+    ]
+   ]
+  }
+ ]
+}

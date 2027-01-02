@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 798 450" width="798" height="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<rect width="798" height="450" fill="#ffffff"/>
+<text x="40" y="48" font-size="16" font-weight="700" fill="#1b1f23">per_customer</text><rect x="40" y="64" width="203" height="46" fill="#eef1f4"/>
+<rect x="40" y="230" width="203" height="30" fill="#e3f0fb"/>
+<rect x="40" y="200" width="203" height="30" fill="#e3f0fb"/>
+<rect x="40" y="170" width="203" height="30" fill="#e3f0fb"/>
+<rect x="40" y="140" width="203" height="30" fill="#e3f0fb"/>
+<rect x="40" y="110" width="203" height="30" fill="#e3f0fb"/>
+<text x="145" y="83" text-anchor="end" font-weight="700" fill="#1b1f23">customer_id</text>
+<text x="145" y="101" text-anchor="end" font-size="11" fill="#8a939c">int</text>
+<text x="145" y="130" text-anchor="end" fill="#1b1f23">5</text>
+<text x="145" y="160" text-anchor="end" fill="#1b1f23">7</text>
+<text x="145" y="190" text-anchor="end" fill="#1b1f23">3</text>
+<text x="145" y="220" text-anchor="end" fill="#1b1f23">2</text>
+<text x="145" y="250" text-anchor="end" fill="#1b1f23">8</text>
+<text x="145" y="280" text-anchor="end" fill="#1b1f23">6</text>
+<text x="145" y="310" text-anchor="end" fill="#1b1f23">1</text>
+<text x="145" y="340" text-anchor="end" fill="#1b1f23">4</text>
+<text x="145" y="370" text-anchor="end" fill="#1b1f23">9</text>
+<text x="145" y="400" text-anchor="end" fill="#1b1f23">99</text>
+<text x="230" y="83" text-anchor="end" font-weight="700" fill="#1b1f23">revenue</text>
+<text x="230" y="101" text-anchor="end" font-size="11" fill="#8a939c">decimal</text>
+<text x="230" y="130" text-anchor="end" fill="#1b1f23">39.00</text>
+<text x="230" y="160" text-anchor="end" fill="#1b1f23">39.00</text>
+<text x="230" y="190" text-anchor="end" fill="#1b1f23">21.00</text>
+<text x="230" y="220" text-anchor="end" fill="#1b1f23">19.00</text>
+<text x="230" y="250" text-anchor="end" fill="#1b1f23">18.50</text>
+<text x="230" y="280" text-anchor="end" fill="#1b1f23">12.00</text>
+<text x="230" y="310" text-anchor="end" fill="#1b1f23">10.50</text>
+<text x="230" y="340" text-anchor="end" fill="#1b1f23">8.50</text>
+<text x="230" y="370" text-anchor="end" fill="#1b1f23">7.50</text>
+<text x="230" y="400" text-anchor="end" fill="#1b1f23">2.50</text>
+<line x1="40" x2="243" y1="110" y2="110" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="140" y2="140" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="170" y2="170" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="200" y2="200" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="230" y2="230" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="260" y2="260" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="290" y2="290" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="320" y2="320" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="350" y2="350" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="380" y2="380" stroke="#d9dee3"/>
+<line x1="40" x2="243" y1="410" y2="410" stroke="#d9dee3"/>
+<text x="323" y="48" font-size="16" font-weight="700" fill="#1b1f23">the average</text><rect x="323.20000000000005" y="64" width="152" height="46" fill="#eef1f4"/>
+<text x="462" y="83" text-anchor="end" font-weight="700" fill="#1b1f23">average_revenue</text>
+<text x="462" y="101" text-anchor="end" font-size="11" fill="#8a939c">decimal</text>
+<text x="462" y="130" text-anchor="end" fill="#1b1f23">17.75</text>
+<line x1="323.20000000000005" x2="475" y1="110" y2="110" stroke="#d9dee3"/>
+<line x1="323.20000000000005" x2="475" y1="140" y2="140" stroke="#d9dee3"/>
+<text x="555" y="48" font-size="16" font-weight="700" fill="#2f6fab">above the average</text><rect x="555.2" y="64" width="203" height="46" fill="#e3f0fb"/>
+<text x="661" y="83" text-anchor="end" font-weight="700" fill="#1b1f23">customer_id</text>
+<text x="661" y="101" text-anchor="end" font-size="11" fill="#8a939c">int</text>
+<text x="661" y="130" text-anchor="end" fill="#1b1f23">5</text>
+<text x="661" y="160" text-anchor="end" fill="#1b1f23">7</text>
+<text x="661" y="190" text-anchor="end" fill="#1b1f23">3</text>
+<text x="661" y="220" text-anchor="end" fill="#1b1f23">2</text>
+<text x="661" y="250" text-anchor="end" fill="#1b1f23">8</text>
+<text x="745" y="83" text-anchor="end" font-weight="700" fill="#1b1f23">revenue</text>
+<text x="745" y="101" text-anchor="end" font-size="11" fill="#8a939c">decimal</text>
+<text x="745" y="130" text-anchor="end" fill="#1b1f23">39.00</text>
+<text x="745" y="160" text-anchor="end" fill="#1b1f23">39.00</text>
+<text x="745" y="190" text-anchor="end" fill="#1b1f23">21.00</text>
+<text x="745" y="220" text-anchor="end" fill="#1b1f23">19.00</text>
+<text x="745" y="250" text-anchor="end" fill="#1b1f23">18.50</text>
+<line x1="555.2" x2="758" y1="110" y2="110" stroke="#d9dee3"/>
+<line x1="555.2" x2="758" y1="140" y2="140" stroke="#d9dee3"/>
+<line x1="555.2" x2="758" y1="170" y2="170" stroke="#d9dee3"/>
+<line x1="555.2" x2="758" y1="200" y2="200" stroke="#d9dee3"/>
+<line x1="555.2" x2="758" y1="230" y2="230" stroke="#d9dee3"/>
+<line x1="555.2" x2="758" y1="260" y2="260" stroke="#d9dee3"/>
+<path d="M257 125 H297" stroke="#2f6fab" stroke-width="2.5"/><path d="M295 117 l14 8 l-14 8 z" fill="#2f6fab"/>
+<path d="M489 125 H529" stroke="#2f6fab" stroke-width="2.5"/><path d="M527 117 l14 8 l-14 8 z" fill="#2f6fab"/>
+</svg>
